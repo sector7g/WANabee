@@ -1,0 +1,20 @@
+# A home connection while something is uploading (cloud backup, a video call's sender side):
+# the upstream queue fills, so everything sent from the client waits. Downstream is unaffected.
+# Down: 10 ms, jitter 2 ms, 100 Mbit/s. Up: 150 ms, jitter 40 ms, 5 Mbit/s, 0.5% random loss.
+# This is asymmetric on purpose: video calls and remote desktops degrade on the upstream.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: uplink-bufferbloat
+description: Home broadband with a saturated uplink, 150 ms of queueing on the way up only
+down:
+  delay: 10ms
+  jitter: 2ms
+  distribution: normal
+  rate: 100mbit
+up:
+  inherit: down
+  delay: 150ms
+  jitter: 40ms
+  rate: 5mbit
+  loss:
+    model: random
+    pct: 0.5%

@@ -1,0 +1,17 @@
+# Home cable or fiber, then a VPN concentrator at headquarters and back out: the hairpin
+# remote workers see for SaaS, voice and remote desktop.
+# Round trip 60 ms; jitter 5 ms; 0.1% random loss; 100/20 Mbit/s.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: vpn-home-office
+description: Remote worker on home broadband through a corporate VPN, about 60 ms round trip
+down:
+  delay: 30ms
+  jitter: 5ms
+  distribution: normal
+  rate: 100mbit
+  loss:
+    model: random
+    pct: 0.1%
+up:
+  inherit: down
+  rate: 20mbit

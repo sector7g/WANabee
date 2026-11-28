@@ -1,0 +1,11 @@
+# Control profile: WANabee in the path, nothing added.
+# Use it to measure the setup itself before comparing impaired runs.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: lan-baseline
+description: No impairment, traffic passes through untouched (a control run)
+down:
+  delay: 0ms
+  jitter: 0ms
+  distribution: normal
+up:
+  inherit: down

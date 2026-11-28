@@ -1,0 +1,17 @@
+# ADSL at peak hours: queues building in both directions.
+# Round trip 90 ms; jitter 15 ms; bursty loss, about 1% on average in bursts of about 4 packets (Gilbert-Elliott).
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: congested-dsl
+description: Congested residential DSL, about 90 ms round trip, 6 Mbit/768 kbit/s, bursty loss
+down:
+  delay: 45ms
+  jitter: 15ms
+  distribution: normal
+  rate: 6mbit
+  loss:
+    model: gemodel
+    p: 0.253%
+    r: 25%
+up:
+  inherit: down
+  rate: 768kbit

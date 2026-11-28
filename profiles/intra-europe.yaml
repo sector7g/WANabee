@@ -1,0 +1,16 @@
+# Two cities in Western Europe (e.g. London to Frankfurt or Paris to Madrid).
+# Reference: Verizon's backbone averaged about 15 ms intra-Europe in 2025-2026; access adds the rest.
+# Round trip 30 ms; jitter 2 ms; 0.02% random loss; 100 Mbit/s.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: intra-europe
+description: Within Western Europe over a carrier backbone, about 30 ms round trip
+down:
+  delay: 15ms
+  jitter: 2ms
+  distribution: normal
+  rate: 100mbit
+  loss:
+    model: random
+    pct: 0.02%
+up:
+  inherit: down

@@ -1,0 +1,1427 @@
+<!doctype html>
+<!-- © 2026 Gregory Butler & Sector 7G Consulting LLC. SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WANabee</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1F3A'/%3E%3Cellipse cx='32' cy='36' rx='16' ry='20' fill='%23F5A524'/%3E%3Cpath d='M16 31 H48 M16.5 42 H47.5' stroke='%230B1F3A' stroke-width='7'/%3E%3Ccircle cx='32' cy='13' r='8' fill='white'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0B1F3A; --navy-2: #13294B; --amber: #F5A524; --mist: #EEF1F5;
+    --line: #D5DBE3; --text: #0B1F3A; --muted: #4A5568; --ok: #1F7A4D; --warn: #8A5A00; --bad: #B42318; --off: #374151; --off-bg: #E5E7EB;
+    --radius: 12px;
+    font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--mist); color: var(--text); font-size: 14px; }
+  header { background: var(--navy); color: #fff; padding: 14px 28px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 14px; }
+  header .side { display: flex; align-items: center; gap: 14px; }
+  header .side.right { justify-content: flex-end; }
+  header .side.off { visibility: hidden; } /* hidden, but keeps its column so the logo stays centered */
+  header .brand { display: flex; align-items: center; gap: 14px; }
+  header .host { color: #C9D3E0; font-size: 12px; }
+  header .host b { color: #fff; font-weight: 600; }
+  header .word { font-family: 'Space Grotesk', Inter, 'Segoe UI', system-ui, sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.03em; }
+  header .word-rest { color: #93A3BA; }
+  header .tag { color: #C9D3E0; font-size: 11px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase; }
+  header .spacer { flex: 1; }
+  header .meta { color: #C9D3E0; font-size: 12px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+  #links { display: flex; flex-direction: column; gap: 14px; }
+  #page-msg { margin-top: 0; }
+  .card { background: #fff; border-radius: var(--radius); padding: 20px; border: 1px solid var(--line); }
+  h2 { margin: 0 0 14px; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 4px; }
+  .hint { color: var(--muted); font-weight: 400; font-size: 12px; }
+  input, select { width: 100%; padding: 9px 10px; border: 1px solid #B8C2CF; border-radius: 8px; font: inherit; color: var(--text); background: #fff; min-height: 40px; }
+  input:focus, select:focus, button:focus-visible { outline: 3px solid #5B8CFF; outline-offset: 1px; }
+  input.invalid, select.invalid { border: 2px solid var(--bad); background: #FFF5F4; }
+  .fieldmsg { color: var(--bad); font-size: 12px; font-weight: 600; margin-top: 4px; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; }
+  .seg { display: flex; border: 1px solid #B8C2CF; border-radius: 8px; overflow: hidden; }
+  .seg label { margin: 0; flex: 1; text-align: center; padding: 10px 6px; cursor: pointer; font-weight: 500; }
+  .seg input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .seg input:checked + span { font-weight: 700; }
+  .seg label:has(input:checked) { background: var(--navy); color: #fff; }
+  .seg label:has(input:focus-visible) { outline: 3px solid #5B8CFF; outline-offset: -3px; }
+  .profile-desc { color: var(--muted); font-size: 12px; margin-top: 6px; min-height: 16px; }
+  .buttons { display: flex; gap: 10px; margin-top: 18px; }
+  button { font: inherit; font-weight: 600; border-radius: 8px; padding: 10px 16px; min-height: 44px; cursor: pointer; border: 1px solid var(--navy); }
+  button.primary { background: var(--navy); color: #fff; }
+  button.primary:hover { background: var(--navy-2); }
+  button.secondary { background: #fff; color: var(--navy); }
+  button.danger { background: #fff; color: var(--bad); border-color: var(--bad); padding: 6px 12px; min-height: 36px; }
+  button:disabled { opacity: 0.55; cursor: default; }
+  .seg label:has(input:disabled) { cursor: default; }
+  .seg label.off { color: #8A94A3; background: #F4F6F9; cursor: not-allowed; text-decoration: line-through; }
+  .msg { margin-top: 14px; padding: 10px 12px; border-radius: 8px; font-size: 13px; white-space: pre-wrap; display: none; }
+  .msg.show { display: block; }
+  .msg.err { background: #FDECEA; color: var(--bad); }
+  .msg.ok { background: #E7F5EE; color: var(--ok); }
+  .msg.info, .msg.wait { background: var(--mist); color: var(--muted); }
+  .msg.warn { background: #FFF1CC; color: #7A4B00; }
+  .hg { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; animation: hg 1.6s ease-in-out infinite; }
+  @keyframes hg { 0%, 40% { transform: rotate(0); } 50%, 90% { transform: rotate(180deg); } 100% { transform: rotate(180deg); } }
+  @media (prefers-reduced-motion: reduce) { .hg { animation: none; } }
+  body.waiting, body.waiting * { cursor: progress !important; }
+  pre { background: var(--navy); color: #E6ECF3; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 12px; line-height: 1.5; margin: 8px 0 0; }
+  .link-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .port { font-weight: 700; font-size: 18px; }
+  .pill { background: var(--mist); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 600; }
+  .pill.amber { background: #FFF3DC; color: #7A4B00; }
+  .link-head .spacer { flex: 1; }
+  .sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .tbl-wrap { overflow-x: auto; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 7px 10px; border-bottom: 1px solid #E6EAF0; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th { font-size: 12px; color: var(--muted); font-weight: 600; }
+  td.applied { font-weight: 700; }
+  .counters { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 12px; font-size: 13px; }
+  .counters b { font-variant-numeric: tabular-nums; }
+  .warn { color: var(--warn); font-size: 12px; margin-top: 8px; }
+  .empty { text-align: center; color: var(--muted); padding: 40px 20px; }
+  .validate li { list-style: none; padding: 5px 0; display: flex; gap: 10px; font-size: 13px; }
+  .validate ul { margin: 0; padding: 0; }
+  .lvl { font-weight: 700; width: 40px; flex: none; }
+  .lvl.ok { color: var(--ok); } .lvl.warn { color: var(--warn); } .lvl.fail { color: var(--bad); }
+  details summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+  .signin-card { max-width: 420px; margin: 0 auto 60px; }
+  /* the sign-in page's logo: the light version of the mark, large, the tag line centered under the wordmark */
+  .signin-brand { display: flex; justify-content: center; align-items: center; gap: 22px; margin: 56px auto 32px; }
+  .signin-brand[hidden] { display: none; }
+  .signin-brand .lock { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .signin-brand .word { font-family: 'Space Grotesk', Inter, 'Segoe UI', system-ui, sans-serif; font-weight: 700; font-size: 64px; line-height: 1; letter-spacing: -0.04em; color: var(--navy); }
+  .signin-brand .word-rest { color: #66768F; }
+  .signin-brand .tag { color: #3A4A63; font-size: 13px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; padding-left: 0.32em; }
+  @media (max-width: 520px) { .signin-brand .word { font-size: 44px; } .signin-brand svg { width: 64px; height: 70px; } }
+  .tabs { margin-bottom: 6px; }
+  .section-h { margin: 20px 0 0; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .mini { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .mini button { min-height: 34px; padding: 5px 12px; font-size: 13px; }
+  textarea { width: 100%; min-height: 260px; font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 10px; border: 1px solid #B8C2CF; border-radius: 8px; color: var(--text); }
+  .editor { margin-top: 12px; padding: 12px; border: 1px dashed #B8C2CF; border-radius: 10px; background: #FAFBFC; }
+  .cmd { position: relative; }
+  .cmd pre { padding-right: 70px; white-space: pre-wrap; word-break: break-all; }
+  .cmd button { position: absolute; top: 8px; right: 8px; min-height: 28px; padding: 3px 10px; font-size: 12px; background: #2A4066; color: #fff; border-color: #5E7090; }
+  table.adv { margin-top: 8px; }
+  table.adv td, table.adv th { text-align: left; padding: 4px 6px; border-bottom: none; white-space: normal; }
+  table.adv th { width: 34%; }
+  table.adv input, table.adv select { min-height: 34px; padding: 5px 8px; }
+  .derived { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .check { display: flex; align-items: center; gap: 8px; font-weight: 500; margin-top: 12px; }
+  .check input { width: auto; min-height: 0; }
+  .sec-h { display: flex; flex-wrap: wrap; row-gap: 2px; align-items: center; gap: 10px; margin: 0 0 4px; white-space: nowrap; font-size: 16px; text-transform: none; letter-spacing: 0; color: var(--text); }
+  .sec-h .n { width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+  .sec-h small { font-weight: 400; color: var(--muted); font-size: 13px; }
+  .figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: #F6F8FA; border-radius: 8px; padding: 12px; margin-top: 10px; }
+  .figs div div:first-child { font-size: 11px; color: var(--muted); }
+  .figs div div:last-child { font-weight: 700; }
+  .ipport { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: 8px; }
+  .path { display: grid; grid-template-columns: 100px minmax(110px, 1fr) minmax(150px, 170px) 64px minmax(150px, 170px); align-items: center; overflow-x: auto; }
+  .node { border-radius: 10px; padding: 10px; border: 2px solid #8A96A6; }
+  .node.preview { border-style: dashed; }
+  .node.live { border-color: var(--ok); }
+  .node .k { font-size: 11px; color: var(--muted); }
+  .node .v { font-weight: 700; font-size: 13px; font-family: ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+  .node .s { font-size: 11px; color: var(--muted); }
+  .node.clients { border: 1px dashed #8A96A6; text-align: center; }
+  .wire { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0 8px; text-align: center; font-size: 11px; color: var(--muted); }
+  .wire .bar { width: 100%; height: 4px; border-radius: 2px; background: #B8C2CF; }
+  .wire.netem .bar { background: var(--amber); }
+  .wire .tag { background: #FFF3DC; color: #5C3A00; border-radius: 999px; padding: 3px 10px; font-weight: 700; }
+  .pstats { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 12px; margin-top: 12px; }
+  .pstats > div { border-radius: 8px; padding: 10px 12px; font-size: 12px; }
+  .pstats .ne { background: #FFF8EB; } .pstats .rp { background: #F6F8FA; }
+  .pstats b.t { display: block; font-size: 11px; margin-bottom: 6px; }
+  .pstats table td, .pstats table th { padding: 3px 0 3px 8px; text-align: right; border: 0; font-size: 12px; }
+  .pstats table td:first-child, .pstats table th:first-child { text-align: left; padding-left: 0; }
+  .ptag { border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; background: var(--mist); color: var(--muted); }
+  .ptag.live { background: #E3F4EA; color: #14532D; }
+  @media (max-width: 700px) { .pstats { grid-template-columns: 1fr; } .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card.link .toggle { min-height: 32px; padding: 4px 10px; font-size: 12px; display: inline-flex; align-items: center; gap: 6px; }
+  .card.link .toggle svg { transition: transform .15s; }
+  .card.link .toggle[aria-expanded=false] svg { transform: rotate(-90deg); }
+  .card.link .acts button { min-height: 32px; padding: 4px 12px; font-size: 12px; }
+  .card.link .detail { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); cursor: default; }
+  .head-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .head-btns button { min-height: 32px; padding: 4px 12px; font-size: 12px; }
+  .card.link { border: 1px solid #B8C2CF; }
+  .card.link.h-ok { border-color: var(--ok); }
+  .card.link.h-warn { border-color: #D99A00; }
+  .card.link.h-bad { border-color: #6B7280; }
+  .health { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; }
+  .health::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: currentColor; }
+  .health.ok { background: #E3F4EA; color: var(--ok); }
+  .health.ok::before { animation: pulse 2s ease-in-out infinite; }
+  .health.warn { background: #FFF1CC; color: #7A4B00; }
+  .health.bad { background: var(--off-bg); color: var(--off); }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+  @media (prefers-reduced-motion: reduce) { .health.ok::before { animation: none; } }
+  .reasons { font-size: 12px; margin-top: 6px; }
+  .reasons.warn { color: var(--warn); } .reasons.bad { color: var(--off); }
+  details.out { margin-top: 10px; }
+  details.out summary { font-weight: 600; font-size: 13px; list-style: none; display: flex; align-items: center; gap: 6px; }
+  details.out summary::-webkit-details-marker { display: none; }
+  details.out summary::before { content: "▸"; display: inline-block; width: 1em; transition: transform .15s; }
+  details.out[open] summary::before { transform: rotate(90deg); }
+  details.out summary .hint { font-weight: 400; }
+  .who { color: #fff; font-size: 13px; display: flex; align-items: center; gap: 8px; }
+  button.link { background: none; border: 1px solid #5E7090; color: #fff; min-height: 32px; padding: 4px 10px; font-weight: 500; }
+  button.link:hover { border-color: #fff; }
+  .card.link.editing { border-color: #1D3A7A; box-shadow: 0 0 0 1px #1D3A7A; }
+  .card.link.new { border: 1.5px dashed #8A96A6; }
+  .tag-edit { background: #E8EEFB; color: #1D3A7A; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; }
+  .sub-h { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #1D3A7A; margin-bottom: 8px; }
+  #apply-form { display: flex; flex-direction: column; gap: 14px; }
+  .edit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  @media (max-width: 960px) { .edit-grid { grid-template-columns: 1fr; } }
+  .pane { border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0; }
+  .more { border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; margin: 0; }
+  .more-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 960px) { .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .edit-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding-top: 14px; border-top: 1px solid var(--line); }
+  .edit-foot .hint { flex: 1; min-width: 220px; }
+  .gear-wrap { position: relative; }
+  .gear-wrap[hidden] { display: none; }
+  button.gear { padding: 4px 8px; display: inline-flex; align-items: center; }
+  .gear-menu { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; background: #fff; color: var(--text); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px rgba(11, 31, 58, 0.18); padding: 6px; min-width: 260px; display: flex; flex-direction: column; }
+  .gear-menu button { border: 0; background: none; color: var(--text); text-align: left; min-height: 44px; padding: 6px 12px; border-radius: 6px; display: flex; flex-direction: column; font-weight: 600; }
+  .gear-menu button span { font: 400 11px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); }
+  .gear-menu button:hover, .gear-menu button:focus-visible { background: var(--mist); }
+  dialog { border: 0; border-radius: var(--radius); padding: 20px; width: min(920px, calc(100vw - 32px)); max-height: calc(100vh - 48px); color: var(--text); box-shadow: 0 16px 48px rgba(11, 31, 58, 0.3); }
+  dialog::backdrop { background: rgba(11, 31, 58, 0.45); }
+  .dlg-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .dlg-head .spacer { flex: 1; }
+  .dlg-brand { display: flex; align-items: center; gap: 8px; padding-right: 14px; margin-right: 2px; border-right: 1px solid var(--line); }
+  .dlg-brand .word { font-family: 'Space Grotesk', Inter, 'Segoe UI', system-ui, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: -0.03em; color: var(--navy); }
+  .dlg-brand .word-rest { color: #66768F; }
+  .dlg-head button { min-height: 36px; padding: 4px 14px; }
+  .clicmd { font: 12px ui-monospace, Menlo, Consolas, monospace; color: var(--muted); margin: 0 0 12px; }
+  .clicmd code { background: var(--mist); color: var(--text); padding: 2px 6px; border-radius: 4px; }
+  .tool-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+  .tool-row > div { flex: 1; min-width: 140px; }
+  .tool-row button { min-height: 40px; }
+  table.log td, table.log th { text-align: left; font-size: 12px; white-space: normal; }
+  table.log td:first-child { white-space: nowrap; }
+  .ok-t { color: var(--ok); font-weight: 700; } .warn-t { color: var(--warn); font-weight: 700; } .bad-t { color: var(--bad); font-weight: 700; }
+  footer a.ext { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); text-decoration: none; }
+  footer a.ext:hover, footer a.ext:focus-visible { color: var(--navy); text-decoration: underline; }
+  .ab-links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
+  .ab-links a { display: inline-flex; align-items: center; gap: 6px; }
+  footer { max-width: 1280px; margin: 8px auto 32px; padding: 0 24px; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="side host off" id="host-meta"></span>
+  <span class="brand">
+  <svg width="30" height="33" viewBox="0 -6 64 70" aria-hidden="true">
+    <path d="M27.5 -0.5 Q32 -3.5 36.5 -0.5 M23.5 -3.5 Q32 -9 40.5 -3.5" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round"></path>
+    <ellipse cx="19" cy="30" rx="11" ry="7.5" fill="#2A4066" stroke="#fff" stroke-width="3.4" transform="rotate(-25 19 30)"></ellipse>
+    <ellipse cx="45" cy="30" rx="11" ry="7.5" fill="#2A4066" stroke="#fff" stroke-width="3.4" transform="rotate(25 45 30)"></ellipse>
+    <ellipse cx="32" cy="39" rx="13" ry="16" fill="#F5A524" stroke="#fff" stroke-width="3.4"></ellipse>
+    <path d="M20 35 H44 M19.6 43 H44.4" stroke="#0B1F3A" stroke-width="4.4"></path>
+    <path d="M32 55 V60" stroke="#fff" stroke-width="3.4" stroke-linecap="round"></path>
+    <circle cx="32" cy="18" r="6.5" fill="#fff"></circle>
+    <path d="M29 13 L25.5 7 M35 13 L38.5 7" stroke="#fff" stroke-width="2.8" stroke-linecap="round"></path>
+    <circle cx="25" cy="6" r="3" fill="#F5A524" stroke="#fff" stroke-width="2"></circle>
+    <circle cx="39" cy="6" r="3" fill="#F5A524" stroke="#fff" stroke-width="2"></circle>
+  </svg>
+  <span class="word"><span>WAN</span><span class="word-rest">abee</span></span>
+  <span class="tag">Network emulation</span>
+  </span>
+  <span class="side right">
+  <span class="meta" id="meta"></span>
+  <span class="who" id="who" hidden><span id="who-name"></span> <button type="button" class="link" id="logout">Sign out</button></span>
+  <span class="gear-wrap" id="gear-wrap" hidden>
+    <button type="button" class="link gear" id="gear" aria-haspopup="menu" aria-expanded="false" aria-controls="gear-menu" aria-label="Tools"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+    <div class="gear-menu" id="gear-menu" role="menu" aria-label="Tools" hidden>
+      <button type="button" role="menuitem" data-tool="validate">Validate config<span>wanabee validate</span></button>
+      <button type="button" role="menuitem" data-tool="measure">Measure a path<span>wanabee baseline</span></button>
+      <button type="button" role="menuitem" data-tool="log">Conditions log<span>wanabee log</span></button>
+      <button type="button" role="menuitem" data-tool="profiles">Profiles<span>wanabee profiles · show · validate &lt;file&gt;</span></button>
+      <button type="button" role="menuitem" data-tool="help">Help<span>wanabee --help</span></button>
+      <button type="button" role="menuitem" data-tool="about">About<span>wanabee --version</span></button>
+    </div>
+  </span>
+  </span>
+</header>
+
+<div class="signin-brand" id="signin-brand" role="img" aria-label="WANabee, network emulation" hidden>
+  <svg width="88" height="96" viewBox="0 -6 64 70" aria-hidden="true">
+    <path d="M27.5 -0.5 Q32 -3.5 36.5 -0.5 M23.5 -3.5 Q32 -9 40.5 -3.5" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round"></path>
+    <ellipse cx="19" cy="30" rx="11" ry="7.5" fill="#E3E9F2" stroke="#0B1F3A" stroke-width="3.4" transform="rotate(-25 19 30)"></ellipse>
+    <ellipse cx="45" cy="30" rx="11" ry="7.5" fill="#E3E9F2" stroke="#0B1F3A" stroke-width="3.4" transform="rotate(25 45 30)"></ellipse>
+    <ellipse cx="32" cy="39" rx="13" ry="16" fill="#F5A524" stroke="#0B1F3A" stroke-width="3.4"></ellipse>
+    <path d="M20 35 H44 M19.6 43 H44.4" stroke="#0B1F3A" stroke-width="4.4"></path>
+    <path d="M32 55 V60" stroke="#0B1F3A" stroke-width="3.4" stroke-linecap="round"></path>
+    <circle cx="32" cy="18" r="6.5" fill="#0B1F3A"></circle>
+    <path d="M29 13 L25.5 7 M35 13 L38.5 7" stroke="#0B1F3A" stroke-width="2.8" stroke-linecap="round"></path>
+    <circle cx="25" cy="6" r="3" fill="#F5A524" stroke="#0B1F3A" stroke-width="2"></circle>
+    <circle cx="39" cy="6" r="3" fill="#F5A524" stroke="#0B1F3A" stroke-width="2"></circle>
+  </svg>
+  <div class="lock"><span class="word"><span>WAN</span><span class="word-rest">abee</span></span><span class="tag">Network emulation</span></div>
+</div>
+<div id="login" class="card signin-card" hidden>
+  <h2>Sign in</h2>
+  <p class="hint" style="margin-top:0">Use your Linux account on this host. Only users with sudo rights can sign in, not root.</p>
+  <form id="login-form">
+    <label for="login-user">User name</label>
+    <input id="login-user" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+    <label for="login-pass">Password</label>
+    <input id="login-pass" type="password" autocomplete="current-password" required>
+    <div class="buttons"><button class="primary" type="submit" id="login-btn">Sign in</button></div>
+    <div class="msg" id="login-msg" role="alert"></div>
+  </form>
+</div>
+
+<main id="app" hidden>
+  <div class="link-head"><h2 id="emus-h" style="margin:0">Network emulations</h2><span class="health ok" id="emu-count" hidden></span><span class="spacer"></span>
+    <div class="head-btns">
+      <button type="button" class="secondary" id="show-all">Show all</button>
+      <button type="button" class="secondary" id="hide-all">Hide all</button>
+      <button type="button" class="secondary" id="add-btn">Add</button>
+      <button type="button" class="danger" id="clear-all">Clear all</button>
+    </div>
+  </div>
+  <div class="msg" id="page-msg" role="status" aria-live="polite"></div>
+  <div id="links"><div class="card empty">Loading…</div></div>
+</main>
+
+<!-- Emulator Settings: moved into the card being added or edited; kept here otherwise -->
+<div id="form-home" hidden>
+  <form id="apply-form" autocomplete="off" novalidate>
+    <div class="sub-h">Preview</div>
+    <div id="path"></div>
+    <div class="edit-grid">
+      <section class="pane" aria-labelledby="emu-h">
+        <h3 class="sec-h" id="emu-h"><span class="n">1</span>Emulation <small>tc / netem · saved in the profile</small></h3>
+        <div class="seg tabs" role="radiogroup" aria-label="View">
+          <label><input type="radio" name="view" value="basic" checked><span>Basic</span></label>
+          <label><input type="radio" name="view" value="advanced"><span>Advanced</span></label>
+        </div>
+
+        <!-- Basic: a profile, with its figures -->
+        <div id="basic">
+          <label for="profile">Profile <span class="hint">(latency only: rtt-20, rtt-40, rtt-80, rtt-100)</span></label>
+          <select id="profile" aria-describedby="fm-profile"></select>
+          <div class="fieldmsg" id="fm-profile" hidden></div>
+          <div class="figs" id="figs" aria-live="polite">
+            <div><div>Latency</div><div id="fig-lat">—</div></div>
+            <div><div>Jitter σ</div><div id="fig-jit">—</div></div>
+            <div><div>Rate ↓ / ↑</div><div id="fig-rate">—</div></div>
+            <div><div>Loss</div><div id="fig-loss">—</div></div>
+          </div>
+          <div class="profile-desc" id="profile-desc"></div>
+          <div class="mini"><button type="button" class="secondary" id="manage-profiles">Manage profiles…</button></div>
+        </div>
+
+        <!-- Advanced: every netem setting, per direction; saved as a profile -->
+        <div id="advanced" hidden>
+          <label for="adv-from">Profile <span class="hint">(every setting; change any and save, under this name or a new one)</span></label>
+          <select id="adv-from"></select>
+          <div class="row">
+            <div><label for="adv-name">Profile name</label><input id="adv-name" spellcheck="false" aria-describedby="fm-adv-name"><div class="fieldmsg" id="fm-adv-name" hidden></div></div>
+            <div><label for="adv-place">Delay placement</label>
+              <select id="adv-place"><option value="split">split (each way)</option><option value="ingress">ingress (all on incoming)</option><option value="egress">egress (all on outgoing)</option></select></div>
+          </div>
+          <label for="adv-desc">Description</label>
+          <input id="adv-desc">
+          <label class="check"><input type="checkbox" id="adv-same" checked> Upstream same as downstream</label>
+          <label class="check"><input type="checkbox" id="adv-reorder"> Allow jitter to reorder packets</label>
+          <div class="tbl-wrap"><table class="adv" id="adv-table"></table></div>
+          <div class="msg" id="adv-msg" role="status" aria-live="polite"></div>
+          <div class="mini">
+            <button type="button" class="primary" id="adv-save">Save profile</button>
+            <button type="button" class="secondary" id="adv-yaml-btn">Show profile file</button>
+          </div>
+          <p class="hint">Profiles are shared: saving over one changes it for every emulation applied from it later.</p>
+          <pre id="adv-yaml" hidden></pre>
+        </div>
+
+        <label id="comp-label">Compensation</label>
+        <div class="seg" role="radiogroup" aria-labelledby="comp-label">
+          <label><input type="radio" name="comp" value="continuous" checked><span>Continuous</span></label>
+          <label><input type="radio" name="comp" value="once"><span>Once</span></label>
+          <label><input type="radio" name="comp" value="manual"><span>Manual</span></label>
+          <label><input type="radio" name="comp" value="off"><span>Off</span></label>
+        </div>
+        <div id="manual-fields" hidden>
+          <div class="row">
+            <div><label for="b-rtt">Baseline RTT</label><input id="b-rtt" aria-describedby="fm-manual"></div>
+            <div><label for="b-jit">Jitter σ <span class="hint">(optional)</span></label><input id="b-jit" aria-describedby="fm-manual"></div>
+          </div>
+          <div class="row">
+            <div><label for="b-down">One way ↓ <span class="hint">(optional)</span></label><input id="b-down" aria-describedby="fm-manual"></div>
+            <div><label for="b-up">One way ↑ <span class="hint">(optional)</span></label><input id="b-up" aria-describedby="fm-manual"></div>
+          </div>
+          <div class="fieldmsg" id="fm-manual" hidden></div>
+        </div>
+        <label for="client">Client allow list <span class="hint">(optional) only this address or CIDR block gets through; tc drops everyone else's packets. Empty: anyone</span></label>
+        <input id="client" spellcheck="false" aria-describedby="fm-client">
+        <div class="fieldmsg" id="fm-client" hidden></div>
+      </section>
+
+      <section class="pane" aria-labelledby="hap-h">
+        <h3 class="sec-h" id="hap-h"><span class="n">2</span>Proxy config <small id="hap-sub">/run/wanabee/haproxy.cfg</small></h3>
+        <div class="seg" role="radiogroup" aria-label="Proxy" aria-describedby="hap-none">
+          <label id="bemode-proxy"><input type="radio" name="bemode" value="proxy" checked><span>Use local HAProxy</span></label>
+          <label><input type="radio" name="bemode" value="existing"><span>No proxy (impair a local listener)</span></label>
+        </div>
+        <p class="hint" id="hap-none" hidden></p>
+        <label for="port" id="fe-label">Frontend <span class="hint">(what clients connect to: an address of this host, and a port)</span></label>
+        <div class="ipport">
+          <select id="bind-ip" aria-label="Frontend address" aria-describedby="fm-frontend"></select>
+          <input id="port" type="number" min="1" max="65535" aria-label="Frontend port" aria-describedby="fm-frontend">
+        </div>
+        <div class="fieldmsg" id="fm-frontend" hidden></div>
+        <div id="be-proxy">
+          <label for="be-ip">Backend address and port <span class="hint">(what clients are proxied to)</span></label>
+          <div class="ipport">
+            <input id="be-ip" spellcheck="false" aria-label="Backend address" aria-describedby="fm-backend">
+            <input id="be-port" type="number" min="1" max="65535" aria-label="Backend port" aria-describedby="fm-backend">
+          </div>
+          <div class="fieldmsg" id="fm-backend" hidden></div>
+        </div>
+        <div id="be-existing" hidden>
+          <label id="proto-l">Traffic to impair <span class="hint">(on the local listener's port)</span></label>
+          <div class="seg" role="radiogroup" aria-labelledby="proto-l">
+            <label><input type="radio" name="proto" value="tcp" checked><span>TCP</span></label>
+            <label><input type="radio" name="proto" value="udp"><span>UDP</span></label>
+            <label><input type="radio" name="proto" value="both"><span>TCP and UDP</span></label>
+          </div>
+          <label for="probe-ip">Measure the real path to <span class="hint">(optional: a host and port beyond this one; without it, no compensation)</span></label>
+          <div class="ipport">
+            <input id="probe-ip" spellcheck="false" aria-label="Probe address" aria-describedby="fm-probe">
+            <input id="probe-port" type="number" min="1" max="65535" aria-label="Probe port" aria-describedby="fm-probe">
+          </div>
+          <div class="fieldmsg" id="fm-probe" hidden></div>
+        </div>
+
+        <div class="sub-h" style="margin-top:18px">Command line</div>
+        <p class="hint" style="margin:0 0 6px">This is the command Apply runs. You can also copy it and run it with the CLI.</p>
+        <div class="cmd"><pre id="cmd"></pre><button type="button" id="cmd-copy">Copy</button></div>
+      </section>
+    </div>
+
+    <details class="out more" id="more" hidden>
+      <summary>More options <span class="hint">(measurement samples, baseline loss, strict)</span></summary>
+      <div class="more-grid">
+        <div><label for="opt-samples">Measurement samples <span class="hint">(default 50)</span></label><input id="opt-samples" type="number" min="1" max="1000" aria-describedby="fm-more"></div>
+        <div><label for="b-loss">Baseline loss % <span class="hint">(optional)</span></label><input id="b-loss" inputmode="decimal" aria-describedby="fm-more"></div>
+        <div><label class="check" style="margin-top:34px"><input type="checkbox" id="opt-strict"> Strict: don't apply if there are warnings</label></div>
+      </div>
+      <div class="fieldmsg" id="fm-more" hidden></div>
+    </details>
+
+    <div class="edit-foot">
+      <button class="primary" type="submit" id="apply-btn">Apply</button>
+      <button class="secondary" type="button" id="dry-btn">Dry run</button>
+      <button class="secondary" type="button" id="cancel-btn">Cancel</button>
+      <span class="hint" id="apply-note"></span>
+    </div>
+    <div class="msg" id="form-msg" role="status" aria-live="polite"></div>
+    <div id="dry-out"></div>
+  </form>
+</div>
+
+<!-- the profile file editor: shown in Tools › Profiles -->
+<div id="editor-home" hidden>
+  <div class="editor" id="editor" hidden>
+    <label for="ed-name">Profile name <span class="hint">(saved as /etc/wanabee/profiles/&lt;name&gt;.yaml)</span></label>
+    <input id="ed-name" spellcheck="false">
+    <label for="ed-yaml">Profile file</label>
+    <textarea id="ed-yaml" spellcheck="false"></textarea>
+    <div class="mini">
+      <button type="button" class="primary" id="ed-save">Save</button>
+      <button type="button" class="secondary" id="ed-check">Check</button>
+      <button type="button" class="secondary" id="ed-close">Close</button>
+    </div>
+    <div class="msg" id="ed-msg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- Tools: host-wide actions, each the GUI side of a wanabee command -->
+<dialog id="dlg" aria-labelledby="dlg-title">
+  <div class="dlg-head"><span class="dlg-brand" aria-hidden="true"><svg width="26" height="28" viewBox="0 -6 64 70" aria-hidden="true">
+    <path d="M27.5 -0.5 Q32 -3.5 36.5 -0.5 M23.5 -3.5 Q32 -9 40.5 -3.5" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round"></path>
+    <ellipse cx="19" cy="30" rx="11" ry="7.5" fill="#E3E9F2" stroke="#0B1F3A" stroke-width="3.4" transform="rotate(-25 19 30)"></ellipse>
+    <ellipse cx="45" cy="30" rx="11" ry="7.5" fill="#E3E9F2" stroke="#0B1F3A" stroke-width="3.4" transform="rotate(25 45 30)"></ellipse>
+    <ellipse cx="32" cy="39" rx="13" ry="16" fill="#F5A524" stroke="#0B1F3A" stroke-width="3.4"></ellipse>
+    <path d="M20 35 H44 M19.6 43 H44.4" stroke="#0B1F3A" stroke-width="4.4"></path>
+    <path d="M32 55 V60" stroke="#0B1F3A" stroke-width="3.4" stroke-linecap="round"></path>
+    <circle cx="32" cy="18" r="6.5" fill="#0B1F3A"></circle>
+    <path d="M29 13 L25.5 7 M35 13 L38.5 7" stroke="#0B1F3A" stroke-width="2.8" stroke-linecap="round"></path>
+    <circle cx="25" cy="6" r="3" fill="#F5A524" stroke="#0B1F3A" stroke-width="2"></circle>
+    <circle cx="39" cy="6" r="3" fill="#F5A524" stroke="#0B1F3A" stroke-width="2"></circle>
+  </svg><span class="word">WAN<span class="word-rest">abee</span></span></span><h2 id="dlg-title" style="margin:0"></h2><span class="spacer"></span><button type="button" class="secondary" id="dlg-close">Close</button></div>
+  <div id="dlg-body"></div>
+</dialog>
+
+<footer>
+  <!-- LinkedIn and GitHub icons: Font Awesome Free 7.3.1 by @fontawesome, https://fontawesome.com, CC BY 4.0 -->
+  <span>WANabee <span id="foot-ver"></span> · © 2026 Gregory Butler &amp; Sector 7G Consulting LLC · MIT License</span>
+  <a class="ext" href="https://www.linkedin.com/in/gregoryjbutler/" target="_blank" rel="noopener noreferrer" title="Gregory Butler on LinkedIn"><svg class="brand" width="14" height="16" viewBox="0 0 448 512" aria-hidden="true"><path fill="#0A66C2" d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm5 170.2l66.5 0 0 213.8-66.5 0 0-213.8zm71.7-67.7a38.5 38.5 0 1 1 -77 0 38.5 38.5 0 1 1 77 0zM317.9 416l0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2-66.4 0z"/></svg>in/gregoryjbutler</a>
+  <a class="ext" href="https://github.com/sector7g/WANabee" target="_blank" rel="noopener noreferrer" title="WANabee on GitHub"><svg class="brand" width="16" height="16" viewBox="0 0 512 512" aria-hidden="true"><path fill="#181717" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg>/sector7g/WANabee</a>
+</footer>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  let timer = null, started = false;
+  try { sessionStorage.removeItem("wb_token"); } catch (e) {} // left by versions with token sign-in
+
+  async function api(path, body, quiet401) {
+    const opt = { headers: { "X-Wanabee": "1" }, credentials: "same-origin" };
+    if (body !== undefined) { opt.method = "POST"; opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+    const r = await fetch(path, opt);
+    const data = await r.json().catch(() => ({}));
+    if (r.status === 401 && !quiet401) { showGate(); throw new Error("Please sign in again"); }
+    if (!r.ok) throw new Error(data.error + (data.warnings ? "\n" + data.warnings.join("\n") : ""));
+    return data;
+  }
+
+  function showGate() {
+    if (timer) { clearInterval(timer); timer = null; }
+    $("app").hidden = true; $("who").hidden = true;
+    // signed out: the large logo; no Tools menu, host name or interface
+    $("signin-brand").hidden = false; $("host-meta").classList.add("off");
+    $("gear-wrap").hidden = true; $("gear-menu").hidden = true; if ($("dlg").open) $("dlg").close();
+    $("login").hidden = false; $("login-user").focus();
+  }
+  $("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = $("login-btn"), m = $("login-msg");
+    btn.disabled = true; m.className = "msg";
+    try {
+      await api("/api/login", { user: $("login-user").value.trim(), password: $("login-pass").value }, true);
+      $("login-pass").value = ""; $("login").hidden = true; start();
+    } catch (err) { m.className = "msg show err"; m.textContent = err.message; $("login-pass").select(); }
+    finally { btn.disabled = false; }
+  });
+  $("logout").addEventListener("click", async () => {
+    try { await api("/api/logout", {}, true); } catch (e) {}
+    showGate();
+  });
+
+  const ms = (v) => (v || 0).toFixed(2) + " ms";
+  const rate = (bps) => !bps ? "—" : bps >= 1e9 ? bps / 1e9 + " Gbit/s" : bps >= 1e6 ? bps / 1e6 + " Mbit/s" : bps / 1e3 + " kbit/s";
+  const loss = (l) => l.model === "random" && l.pct ? l.pct + "%" : l.model === "gemodel" && l.p ? `bursty ≈${l.mean_pct.toFixed(2)}%` : "none";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  let profiles = [];
+  const view = () => document.querySelector("input[name=view]:checked").value;
+  const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
+  const fmtNum = (n) => String(Math.round(n * 1e6) / 1e6);
+  const shq = (v) => /^[A-Za-z0-9._:\/+=@%-]+$/.test(v) ? v : "'" + String(v).replace(/'/g, "'\\''") + "'";
+
+  // ---------------------------------------------------------------- Basic
+
+  function describe() {
+    const p = profiles.find((x) => x.name === $("profile").value);
+    $("profile-desc").textContent = p ? p.description : "Choose a profile to emulate. Create or edit profiles in Manage profiles.";
+    const jit = (d, u) => d === u ? `${fmtNum(d)} ms` : `↓${fmtNum(d)} ↑${fmtNum(u)} ms`;
+    $("fig-lat").innerHTML = p ? `${fmtNum(p.down.delay_ms + p.up.delay_ms)} ms <span class="hint">RTT</span>` : "—";
+    $("fig-jit").textContent = p ? jit(p.down.jitter_ms, p.up.jitter_ms) : "—";
+    $("fig-rate").textContent = p ? (p.down.rate_bps || p.up.rate_bps ? `${rate(p.down.rate_bps)} / ${rate(p.up.rate_bps)}` : "none") : "—";
+    $("fig-loss").textContent = p ? (p.down.loss.model === "none" && p.up.loss.model === "none" ? "none" : `${loss(p.down.loss)} / ${loss(p.up.loss)}`) : "—";
+    updateCmd();
+  }
+
+  const HG = '<svg class="hg" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5h10M3 14.5h10M4 1.5c0 4 4 4.5 4 6.5S4 10.5 4 14.5M12 1.5c0 4-4 4.5-4 6.5s4 2.5 4 6.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M5.5 13.5h5L8 10.5z" fill="currentColor"/></svg>';
+  // kind "wait" shows an hourglass (and a progress cursor) until the next message replaces it
+  function showMsg(el, kind, text) { el.className = "msg show " + kind; el.textContent = text; if (kind === "wait") el.insertAdjacentHTML("afterbegin", HG); document.body.classList.toggle("waiting", kind === "wait"); }
+  function edMsg(kind, text) { showMsg($("ed-msg"), kind, text); }
+  async function openEditor(name) {
+    $("editor").hidden = false; $("ed-msg").className = "msg";
+    if (name) {
+      const r = await api("/api/profile/load", { name });
+      $("ed-name").value = r.name; $("ed-yaml").value = r.yaml;
+      edMsg("info", "Editing " + r.path + ". Save to replace it, or change the name to save a new profile.");
+    } else {
+      $("ed-name").value = "my-profile";
+      $("ed-yaml").value = "name: my-profile\ndescription: ''\ndown:\n  delay: 40ms\n  jitter: 2ms\n  distribution: normal\n  rate: 50mbit\n  loss: none\nup:\n  inherit: down\noptions:\n  reorder_on_jitter: false\n  placement: split\n";
+      edMsg("info", "New profile. Values are end-to-end targets; delay is one way.");
+    }
+    $("ed-name").focus();
+  }
+  // the file's name: line follows the name field
+  const yamlWithName = (y, n) => /^name:.*$/m.test(y) ? y.replace(/^name:.*$/m, "name: " + n) : "name: " + n + "\n" + y;
+  $("manage-profiles").addEventListener("click", () => openTool("profiles"));
+
+  // Delete a profile file. Running links keep the copy they were applied with.
+  async function deleteProfile(name, btn, msgFn) {
+    if (!name) return;
+    msgFn("wait", `Deleting ${name}…`);
+    try {
+      const r = await api("/api/profile/delete", { name });
+      await loadProfiles("");
+      msgFn("ok", `Deleted ${r.path}.` + (links.some((l) => l.target.name === name) ? " Emulations running it keep the values they were applied with." : ""));
+    } catch (e) { msgFn("err", e.message); }
+  }
+  $("ed-close").addEventListener("click", () => { $("editor").hidden = true; });
+  $("ed-check").addEventListener("click", async () => {
+    try {
+      const r = await api("/api/profile/check", { yaml: yamlWithName($("ed-yaml").value, $("ed-name").value.trim()) });
+      const p = r.summary;
+      edMsg("ok", `OK: ↓ ${p.down.delay_ms} ms ±${p.down.jitter_ms}, ${rate(p.down.rate_bps)}, loss ${loss(p.down.loss)} · ↑ ${p.up.delay_ms} ms ±${p.up.jitter_ms}, ${rate(p.up.rate_bps)}, loss ${loss(p.up.loss)}` + (p.warnings.length ? "\n⚠ " + p.warnings.join("\n⚠ ") : ""));
+    } catch (e) { edMsg("err", e.message); }
+  });
+  async function saveProfile(name, yaml, msgFn) {
+    const exists = profiles.some((x) => x.name === name);
+    msgFn("wait", "Saving…");
+    const r = await api("/api/profile/save", { name, yaml, replace: exists });
+    await loadProfiles(name);
+    msgFn("ok", (exists ? "Replaced " : "Saved ") + r.path);
+    return true;
+  }
+  $("ed-save").addEventListener("click", async () => {
+    const name = $("ed-name").value.trim();
+    try {
+      const y = yamlWithName($("ed-yaml").value, name);
+      if (await saveProfile(name, y, edMsg)) { $("ed-yaml").value = y; if (profTool) loadProfTable(); }
+    } catch (e) { edMsg("err", e.message); }
+  });
+
+  // ---------------------------------------------------------------- Advanced
+
+  const DISTS = ["normal", "pareto", "paretonormal", "uniform"];
+  const ROWS = [
+    ["delay", "Delay <span class=hint>one way, ms</span>"],
+    ["jitter", "Jitter σ <span class=hint>ms</span>"],
+    ["dist", "Jitter distribution"],
+    ["rate", "Rate <span class=hint>e.g. 50mbit; empty = none</span>"],
+    ["lmodel", "Loss model"],
+    ["lavg", "Loss average <span class=hint>%</span>"],
+    ["lburst", "Mean loss burst <span class=hint>packets</span>"],
+    ["dup", "Duplicate <span class=hint>%</span>"],
+    ["corrupt", "Corrupt <span class=hint>%</span>"],
+    ["reorder", "Reorder <span class=hint>%</span>"],
+  ];
+  function buildTable() {
+    const cell = (k, d) => {
+      const id = `a-${d}-${k}`;
+      if (k === "dist") return `<select id="${id}">${DISTS.map((x) => `<option>${x}</option>`).join("")}</select>`;
+      if (k === "lmodel") return `<select id="${id}"><option value="none">none</option><option value="random">random</option><option value="gemodel">bursty (GE)</option></select><div class="derived" id="a-${d}-ge"></div>`;
+      return `<input id="${id}" inputmode="decimal" spellcheck="false">`;
+    };
+    $("adv-table").innerHTML = `<thead><tr><th></th><th>↓ proxy → client</th><th>↑ client → proxy</th></tr></thead><tbody>` +
+      ROWS.map(([k, label]) => `<tr id="row-${k}"><th>${label}</th><td>${cell(k, "down")}</td><td>${cell(k, "up")}</td></tr>`).join("") + "</tbody>";
+    $("adv-table").addEventListener("input", advChanged);
+    $("adv-table").addEventListener("change", advChanged);
+  }
+  const parseRate = (v) => {
+    v = String(v).trim().toLowerCase(); if (!v) return null;
+    const m = v.match(/^(\d+(?:\.\d+)?)\s*(bit|kbit|mbit|gbit)?$/);
+    if (!m) throw new Error(`bad rate '${v}' (use e.g. 50mbit, 768kbit)`);
+    return Math.round(parseFloat(m[1]) * { bit: 1, kbit: 1e3, mbit: 1e6, gbit: 1e9 }[m[2] || "bit"]) || null;
+  };
+  const showRate = (bps) => { if (!bps) return ""; for (const [u, m] of [["gbit", 1e9], ["mbit", 1e6], ["kbit", 1e3]]) if (bps >= m && bps % m === 0) return bps / m + u; return bps + "bit"; };
+  // Gilbert-Elliott from an average and a burst length (trap 12): r = 1/burst, p = m·r/(1-m)
+  const round6 = (x) => Math.round(x * 1e6) / 1e6;
+  const geFrom = (avg, burst) => { const m = avg / 100, r = 1 / Math.max(burst, 1); return { p: round6(m >= 1 ? 100 : 100 * m * r / (1 - m)), r: round6(100 * r) }; };
+  // a loaded bursty loss keeps its exact p and r until its average or burst is edited
+  const geOrig = {};
+
+  function dirFields(d, x) {
+    const set = (k, v) => ($(`a-${d}-${k}`).value = v);
+    set("delay", fmtNum(x.delay_ms)); set("jitter", fmtNum(x.jitter_ms)); set("dist", x.distribution); set("rate", showRate(x.rate_bps));
+    set("lmodel", x.loss.model);
+    const avg = x.loss.model === "random" ? x.loss.pct : x.loss.model === "gemodel" && x.loss.p + x.loss.r > 0 ? 100 * x.loss.p / (x.loss.p + x.loss.r) : 0;
+    // derived figures are shown to 3 significant digits (p and r stay exact until these are edited)
+    const sig3 = (n) => fmtNum(Number(n.toPrecision(3)));
+    set("lavg", avg ? (x.loss.model === "gemodel" ? sig3(avg) : fmtNum(avg)) : ""); set("lburst", x.loss.model === "gemodel" && x.loss.r ? sig3(100 / x.loss.r) : "");
+    geOrig[d] = x.loss.model === "gemodel" ? { avg: $(`a-${d}-lavg`).value, burst: $(`a-${d}-lburst`).value, p: x.loss.p, r: x.loss.r } : null;
+    set("dup", x.duplicate_pct ? fmtNum(x.duplicate_pct) : ""); set("corrupt", x.corrupt_pct ? fmtNum(x.corrupt_pct) : ""); set("reorder", x.reorder_pct ? fmtNum(x.reorder_pct) : "");
+  }
+  function geExact(d, avg, burst) {
+    const o = geOrig[d];
+    return o && o.avg === avg && o.burst === burst ? { p: o.p, r: o.r } : geFrom(num(avg), num(burst) || 1);
+  }
+  function readDir(d) {
+    const v = (k) => $(`a-${d}-${k}`).value;
+    const model = v("lmodel"), avg = num(v("lavg"));
+    const lossObj = model === "random" ? { model, pct: avg, p: 0, r: 100 }
+      : model === "gemodel" ? { model, pct: 0, ...geExact(d, v("lavg"), v("lburst")) } : { model: "none", pct: 0, p: 0, r: 100 };
+    return { delay_ms: num(v("delay")), jitter_ms: num(v("jitter")), distribution: v("dist"), rate_bps: parseRate(v("rate")),
+             loss: lossObj, duplicate_pct: num(v("dup")), corrupt_pct: num(v("corrupt")), reorder_pct: num(v("reorder")) };
+  }
+  function advProfile() {
+    const down = readDir("down");
+    return { name: $("adv-name").value.trim(), description: $("adv-desc").value, placement: $("adv-place").value,
+             reorder_on_jitter: $("adv-reorder").checked, down, up: $("adv-same").checked ? down : readDir("up"), source: "" };
+  }
+  function advShape() {
+    const same = $("adv-same").checked;
+    for (const d of ["down", "up"]) {
+      const off = d === "up" && same;
+      ROWS.forEach(([k]) => ($(`a-${d}-${k}`).disabled = off));
+      const m = $(`a-${d}-lmodel`).value;
+      if (!off) { $(`a-${d}-lavg`).disabled = m === "none"; $(`a-${d}-lburst`).disabled = m !== "gemodel"; }
+      let note = "";
+      if (m === "gemodel" && !off) { const g = geExact(d, $(`a-${d}-lavg`).value, $(`a-${d}-lburst`).value); note = `tc: loss gemodel ${fmtNum(g.p)}% ${fmtNum(g.r)}%`; }
+      $(`a-${d}-ge`).textContent = note;
+    }
+  }
+  let advSaved = "", advCheckT = null, advYaml = "";
+  // each check and each load takes a number; an answer that arrives after a newer one is dropped,
+  // so the summary never shows a profile the form has already moved on from
+  let advSeq = 0;
+  function advMsg(kind, text) { showMsg($("adv-msg"), kind, text); }
+  function advChanged() {
+    advShape(); updateCmd();
+    clearTimeout(advCheckT); advCheckT = setTimeout(advCheck, 300);
+  }
+  async function advCheck() {
+    const my = ++advSeq;
+    try {
+      const r = await api("/api/profile/check", { profile: advProfile() });
+      if (my !== advSeq) return;
+      advYaml = r.yaml; $("adv-yaml").textContent = r.yaml;
+      const s = r.summary, saved = advSaved && advSaved === r.yaml;
+      const lossTxt = (l) => l.model === "none" ? "none" : `≈${l.mean_pct.toFixed(3)}%`;
+      advMsg(s.warnings.length ? "err" : saved ? "ok" : "info",
+        `${saved ? "Saved." : "Not saved yet: Apply uses the saved profile."} RTT target ${fmtNum(s.down.delay_ms + s.up.delay_ms)} ms · loss ↓ ${lossTxt(s.down.loss)} ↑ ${lossTxt(s.up.loss)}` +
+        (s.warnings.length ? "\n⚠ " + s.warnings.join("\n⚠ ") : ""));
+    } catch (e) { if (my !== advSeq) return; advYaml = ""; advMsg("err", e.message); }
+    updateCmd();
+  }
+  const BLANK = { name: "my-profile", description: "", placement: "split", reorder_on_jitter: false,
+    down: { delay_ms: 40, jitter_ms: 0, distribution: "normal", rate_bps: null, loss: { model: "none", pct: 0, p: 0, r: 100 }, duplicate_pct: 0, corrupt_pct: 0, reorder_pct: 0 } };
+  async function advLoad(name) {
+    advSeq++; clearTimeout(advCheckT); $("adv-msg").className = "msg"; $("adv-msg").textContent = "";
+    return advShow(name ? (await api("/api/profile/load", { name })).profile : { ...BLANK, up: BLANK.down }, name);
+  }
+  // show a profile's values; `name` set = it is saved under that name
+  async function advShow(p, name) {
+    $("adv-name").value = p.name; $("adv-desc").value = p.description; $("adv-place").value = p.placement; $("adv-reorder").checked = p.reorder_on_jitter;
+    dirFields("down", p.down); dirFields("up", p.up);
+    $("adv-same").checked = JSON.stringify(p.down) === JSON.stringify(p.up);
+    $("adv-from").value = name || "";
+    // a loaded profile counts as saved until something changes
+    advSaved = name ? (await api("/api/profile/check", { profile: advProfile() })).yaml : "";
+    advChanged();
+  }
+  $("adv-same").addEventListener("change", () => { if (!$("adv-same").checked) dirFields("up", readDir("down")); });
+  ["adv-name", "adv-desc", "adv-place", "adv-reorder", "adv-same"].forEach((id) => { $(id).addEventListener("input", advChanged); $(id).addEventListener("change", advChanged); });
+  $("adv-from").addEventListener("change", () => {
+    $("profile").value = $("adv-from").value; describe();
+    advLoad($("adv-from").value).catch((e) => advMsg("err", e.message));
+  });
+  $("adv-yaml-btn").addEventListener("click", () => { $("adv-yaml").hidden = !$("adv-yaml").hidden; $("adv-yaml-btn").textContent = $("adv-yaml").hidden ? "Show profile file" : "Hide profile file"; });
+  $("adv-save").addEventListener("click", async () => {
+    await advCheck(); if (!advYaml) return;
+    try {
+      if (await saveProfile($("adv-name").value.trim(), advYaml, advMsg)) { advSaved = advYaml; $("adv-from").value = $("adv-name").value.trim(); advCheck(); }
+    } catch (e) { advMsg("err", e.message); }
+  });
+  const advReady = () => advYaml && advSaved === advYaml;
+
+  // ---------------------------------------------------------------- shared: link, command line, apply
+
+  function compMode() { return document.querySelector("input[name=comp]:checked").value; }
+  const measures = () => compMode() === "continuous" || compMode() === "once";
+  document.querySelectorAll("input[name=comp]").forEach((r) => r.addEventListener("change", () => {
+    $("manual-fields").hidden = compMode() !== "manual";
+    updateCmd(); markFields();
+  }));
+  document.querySelectorAll("input[name=view]").forEach((r) => r.addEventListener("change", () => {
+    $("basic").hidden = view() !== "basic"; $("advanced").hidden = view() !== "advanced"; $("more").hidden = view() !== "advanced";
+    $("dry-out").innerHTML = ""; $("form-msg").className = "msg"; markFields();
+    // one profile, two levels of detail: Advanced expands whatever Basic has selected, and back
+    if (view() === "advanced" && ($("adv-from").value !== $("profile").value || !$("adv-name").value)) {
+      advLoad($("profile").value || "").catch((e) => advMsg("err", e.message));
+    } else if (view() === "basic" && $("adv-from").value && $("adv-from").value !== $("profile").value) {
+      $("profile").value = $("adv-from").value; describe();
+    }
+    updateCmd();
+  }));
+  ["port", "be-ip", "be-port", "b-rtt", "b-jit", "b-up", "b-down", "b-loss", "client", "probe-ip", "probe-port", "opt-samples"].forEach((id) => $(id).addEventListener("input", updateCmd));
+  ["bind-ip", "opt-strict"].forEach((id) => $(id).addEventListener("change", updateCmd));
+  const beMode = () => document.querySelector("input[name=bemode]:checked").value;
+  // TCP, UDP or both: local mode only (HAProxy proxies TCP)
+  const proto = () => document.querySelector("input[name=proto]:checked").value;
+  const setProto = (v) => { document.querySelector(`input[name=proto][value=${v || "tcp"}]`).checked = true; };
+  const protoName = (p) => (p === "udp" ? "UDP" : p === "both" ? "TCP+UDP" : "TCP");
+  document.querySelectorAll("input[name=proto]").forEach((r) => r.addEventListener("change", updateCmd));
+  // Use local HAProxy: a frontend here, proxied to a backend · No proxy: impair the service already
+  // listening on this host's port (apply without --backend)
+  function setBeMode(v) {
+    document.querySelector(`input[name=bemode][value=${v}]`).checked = true;
+    const proxy = v === "proxy";
+    $("be-proxy").hidden = !proxy; $("be-existing").hidden = proxy;
+    $("hap-sub").textContent = proxy ? "/run/wanabee/haproxy.cfg" : "no HAProxy frontend";
+    $("fe-label").innerHTML = proxy ? 'Frontend <span class="hint">(what clients connect to: an address of this host, and a port)</span>'
+      : 'Local listener <span class="hint">(the service on this host to impair: the address clients reach it on, and its port)</span>';
+    $("bind-ip").setAttribute("aria-label", proxy ? "Frontend address" : "Local listener address");
+    $("port").setAttribute("aria-label", proxy ? "Frontend port" : "Local listener port");
+  }
+  document.querySelectorAll("input[name=bemode]").forEach((r) => r.addEventListener("change", () => { setBeMode(beMode()); updateCmd(); markFields(); }));
+
+  // ---------------------------------------------------------------- this host's addresses
+  // The frontend is a specific address of this host; its interface follows from it.
+  let addrs = [], defaultIface = "";
+  const hostPort = (ip, port) => (ip.includes(":") ? `[${ip}]` : ip) + ":" + port;
+  const ifaceOf = (ip) => (addrs.find((a) => a.ip === ip) || {}).iface || "";
+  function setBindIp(ip, note) {
+    if (ip && !addrs.some((a) => a.ip === ip)) $("bind-ip").insertAdjacentHTML("beforeend", `<option value="${esc(ip)}">${esc(ip)} (not on this host)</option>`);
+    if (!ip && note && ![...$("bind-ip").options].some((o) => o.value === "")) $("bind-ip").insertAdjacentHTML("afterbegin", `<option value="">${esc(note)}</option>`);
+    $("bind-ip").value = ip || (note ? "" : defaultIp());
+  }
+  const defaultIp = () => (addrs.find((a) => a.iface === defaultIface) || addrs[0] || {}).ip || "";
+  function fillAddrs() {
+    $("bind-ip").innerHTML = addrs.length
+      ? addrs.map((a) => `<option value="${esc(a.ip)}">${esc(a.ip)} (${esc(a.iface)}${a.iface === defaultIface ? ", default route" : ""})</option>`).join("")
+      : `<option value="">no addresses found</option>`;
+    $("bind-ip").value = defaultIp();
+  }
+  let haproxyOk = true;
+  async function loadIfaces() {
+    const r = await api("/api/interfaces");
+    defaultIface = r.default;
+    // no usable HAProxy on this host: only "No proxy" is offered
+    haproxyOk = !r.haproxy || r.haproxy.ok;
+    const radio = document.querySelector("input[name=bemode][value=proxy]");
+    radio.disabled = !haproxyOk; $("bemode-proxy").classList.toggle("off", !haproxyOk);
+    $("bemode-proxy").title = haproxyOk ? "" : r.haproxy.reason;
+    $("hap-none").hidden = haproxyOk;
+    $("hap-none").textContent = haproxyOk ? "" : `Use local HAProxy isn't available: ${r.haproxy.reason}.`;
+    addrs = r.interfaces.flatMap((i) => i.addrs.map((ip) => ({ ip, iface: i.name })));
+    fillAddrs();
+  }
+
+  function formBody() {
+    const m = compMode(), basic = view() === "basic", v = (id) => $(id).value.trim();
+    const proxy = beMode() === "proxy";
+    return {
+      profile: basic ? $("profile").value || undefined : v("adv-name"),
+      port: Number($("port").value),
+      bind_ip: $("bind-ip").value || undefined,
+      iface: ifaceOf($("bind-ip").value) || undefined,
+      backend: proxy && v("be-ip") && $("be-port").value ? hostPort(v("be-ip"), $("be-port").value) : undefined,
+      probe: !proxy && v("probe-ip") && $("probe-port").value ? hostPort(v("probe-ip"), $("probe-port").value) : undefined,
+      protocol: !proxy && proto() !== "tcp" ? proto() : undefined,
+      compensate: m === "manual" ? "once" : m,
+      baseline_rtt: m === "manual" ? v("b-rtt") || "0ms" : undefined,
+      baseline_jitter: m === "manual" ? v("b-jit") || "0ms" : undefined,
+      baseline_down: m === "manual" ? v("b-down") || undefined : undefined,
+      baseline_up: m === "manual" ? v("b-up") || undefined : undefined,
+      // More options exist only in the Advanced view: in Basic they're left out
+      baseline_loss: !basic && m !== "off" ? v("b-loss") || undefined : undefined,
+      client: v("client") || undefined,
+      samples: !basic && measures() && v("opt-samples") ? Number(v("opt-samples")) : undefined,
+      strict: (!basic && $("opt-strict").checked) || undefined,
+    };
+  }
+
+  // The same request as a wanabee command
+  function updateCmd() {
+    const b = formBody(), m = compMode(), c = ["sudo", "wanabee", "apply"];
+    if (b.profile) c.push(shq(b.profile));
+    const here = shq(hostPort(b.bind_ip || "?", b.port || "?"));
+    // the master switch: -p (proxy: frontend and backend) or -l (local listener)
+    if (beMode() === "proxy") c.push("-p", "--frontend", here, "--backend", shq(b.backend || "?"));
+    else { c.push("-l", "--listener", here); if (b.probe) c.push("--probe", shq(b.probe)); if (b.protocol) c.push("--protocol", b.protocol); }
+    if (m === "once" || m === "off") c.push("--compensate", m);
+    if (b.client) c.push("--client", shq(b.client));
+    if (b.samples) c.push("--samples", String(b.samples));
+    if (m === "manual") {
+      c.push("--baseline-rtt", shq(b.baseline_rtt));
+      if ($("b-jit").value.trim()) c.push("--baseline-jitter", shq(b.baseline_jitter));
+      if (b.baseline_up) c.push("--baseline-up", shq(b.baseline_up));
+      if (b.baseline_down) c.push("--baseline-down", shq(b.baseline_down));
+    }
+    if (b.baseline_loss) c.push("--baseline-loss", shq(b.baseline_loss));
+    if (b.strict) c.push("--strict");
+    let note = "";
+    if (!b.profile || !b.bind_ip || !b.port || (beMode() === "proxy" && !b.backend)) note = beMode() === "proxy" ? "# choose a profile, the frontend and the backend\n" : "# choose a profile and the local listener's port\n";
+    if (view() === "advanced" && !advReady()) note = "# save the profile first; this command runs the saved file\n";
+    $("cmd").textContent = note + c.join(" ");
+    applyNote(); renderPath();
+  }
+  $("cmd-copy").addEventListener("click", async () => {
+    const line = $("cmd").textContent.split("\n").pop();
+    try { await navigator.clipboard.writeText(line); $("cmd-copy").textContent = "Copied"; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($("cmd")); getSelection().removeAllRanges(); getSelection().addRange(r); $("cmd-copy").textContent = "Selected"; }
+    setTimeout(() => ($("cmd-copy").textContent = "Copy"), 1500);
+  });
+
+  // what Apply needs before it can be sent; shown beside the button, never left to the browser
+  // ---------------------------------------------------------------- field checks
+  // A required field that is empty, or a field whose value can't be used, is outlined in red with a
+  // note under it: once the field has been left, or after Apply was pressed.
+  const isV4 = (v) => /^((25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)$/.test(v);
+  const isV6 = (v) => { if (!v.includes(":") || !/^[0-9a-f:.]+$/i.test(v)) return false; try { new URL(`http://[${v}]/`); return true; } catch (e) { return false; } };
+  const isHost = (v) => !/^[\d.]+$/.test(v) && /^(?=.{1,253}$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i.test(v);
+  const isPort = (v) => /^\d+$/.test(v) && Number(v) >= 1 && Number(v) <= 65535;
+  const isTime = (v) => /^\d+(\.\d+)?\s*(us|ms|s)?$/i.test(v);
+  function isCidr(v) {
+    const [ip, pre, extra] = v.split("/");
+    if (extra !== undefined) return false;
+    const v4 = isV4(ip); if (!v4 && !isV6(ip)) return false;
+    return pre === undefined || (/^\d+$/.test(pre) && Number(pre) <= (v4 ? 32 : 128));
+  }
+  let attempted = false; const touched = new Set();
+  function fieldChecks() {
+    const out = [], val = (id) => $(id).value.trim();
+    const add = (fm, id, text) => out.push({ fm, id, text });
+    if (view() === "basic") { if (!$("profile").value) add("fm-profile", "profile", "Choose a profile."); }
+    else {
+      const n = val("adv-name");
+      if (!n) add("fm-adv-name", "adv-name", "Name the profile.");
+      else if (!/^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(n)) add("fm-adv-name", "adv-name", "Letters, digits, . _ - only, starting with a letter or digit (up to 64).");
+    }
+    if (compMode() === "manual") {
+      if (!val("b-rtt")) add("fm-manual", "b-rtt", "Enter the baseline RTT.");
+      else if (!isTime(val("b-rtt"))) add("fm-manual", "b-rtt", "Baseline RTT: a time such as 0.9ms, 900us or 1s.");
+      if (val("b-jit") && !isTime(val("b-jit"))) add("fm-manual", "b-jit", "Jitter σ: a time such as 0.1ms, or leave it empty.");
+      if (val("b-down") && !isTime(val("b-down"))) add("fm-manual", "b-down", "One way ↓: a time such as 0.45ms, or leave it empty.");
+      if (val("b-up") && !isTime(val("b-up"))) add("fm-manual", "b-up", "One way ↑: a time such as 0.45ms, or leave it empty.");
+    }
+    const smp = val("opt-samples");
+    if (smp && !(/^\d+$/.test(smp) && Number(smp) >= 1 && Number(smp) <= 1000)) add("fm-more", "opt-samples", "Samples: a whole number from 1 to 1000.");
+    const bl = val("b-loss").replace(/%$/, "");
+    if (bl && !(/^\d+(\.\d+)?$/.test(bl) && Number(bl) <= 100)) add("fm-more", "b-loss", "Baseline loss: a percentage from 0 to 100.");
+    if (val("client") && !isCidr(val("client"))) add("fm-client", "client", "An IPv4 or IPv6 address, or a CIDR block such as 192.0.2.0/24.");
+    if (!$("bind-ip").value) add("fm-frontend", "bind-ip", "This host has no address to listen on.");
+    const what = beMode() === "proxy" ? "frontend" : "local listener's";
+    if (!val("port")) add("fm-frontend", "port", `Enter the ${what} port.`);
+    else if (!isPort(val("port"))) add("fm-frontend", "port", `The ${what} port must be a whole number from 1 to 65535.`);
+    const hostOk = (h) => isV4(h) || isV6(h) || isHost(h);
+    if (beMode() === "proxy") {
+      const be = val("be-ip").replace(/^\[(.*)\]$/, "$1");
+      if (!be) add("fm-backend", "be-ip", "Enter the backend address.");
+      else if (!hostOk(be)) add("fm-backend", "be-ip", "The backend address must be an IPv4 or IPv6 address, or a host name.");
+      if (!val("be-port")) add("fm-backend", "be-port", "Enter the backend port.");
+      else if (!isPort(val("be-port"))) add("fm-backend", "be-port", "The backend port must be a whole number from 1 to 65535.");
+    } else if (val("probe-ip") || val("probe-port")) {
+      const pr = val("probe-ip").replace(/^\[(.*)\]$/, "$1");
+      if (!pr) add("fm-probe", "probe-ip", "Enter the address to measure, or clear the port.");
+      else if (!hostOk(pr)) add("fm-probe", "probe-ip", "The address must be an IPv4 or IPv6 address, or a host name.");
+      if (!val("probe-port")) add("fm-probe", "probe-port", "Enter the port to measure.");
+      else if (!isPort(val("probe-port"))) add("fm-probe", "probe-port", "The port must be a whole number from 1 to 65535.");
+    }
+    return out;
+  }
+  const CHECKED = ["profile", "adv-name", "b-rtt", "b-jit", "b-down", "b-up", "client", "bind-ip", "port", "be-ip", "be-port", "probe-ip", "probe-port", "opt-samples", "b-loss"];
+  const FMS = ["fm-profile", "fm-adv-name", "fm-manual", "fm-client", "fm-frontend", "fm-backend", "fm-probe", "fm-more"];
+  function markFields() {
+    const live = mode !== "none", shown = fieldChecks().filter((p) => live && (attempted || touched.has(p.id)));
+    CHECKED.forEach((id) => { const bad = shown.some((p) => p.id === id); $(id).classList.toggle("invalid", bad); if (bad) $(id).setAttribute("aria-invalid", "true"); else $(id).removeAttribute("aria-invalid"); });
+    FMS.forEach((fm) => { const t = shown.filter((p) => p.fm === fm).map((p) => p.text); $(fm).hidden = !t.length; $(fm).textContent = t.join(" "); });
+    return shown;
+  }
+  function resetChecks() { attempted = false; touched.clear(); markFields(); }
+  CHECKED.forEach((id) => {
+    $(id).addEventListener("blur", () => { if ($(id).value.trim() || attempted) touched.add(id); markFields(); });
+    $(id).addEventListener("input", markFields); $(id).addEventListener("change", markFields);
+  });
+  function formProblems() {
+    attempted = true;
+    const p = markFields();
+    if (!p.length) return "";
+    if (["opt-samples", "b-loss"].includes(p[0].id)) $("more").open = true;
+    $(p[0].id).focus();
+    return p.length === 1 ? p[0].text : `${p.length} fields need attention (outlined in red). ${p[0].text}`;
+  }
+  function msg(kind, text) { showMsg($("form-msg"), kind, text); }
+  function busy(on) { $("apply-btn").disabled = on; $("dry-btn").disabled = on; }
+
+  $("apply-form").addEventListener("submit", async (e) => {
+    e.preventDefault(); $("dry-out").innerHTML = "";
+    const missing = formProblems();
+    if (missing) return msg("err", missing);
+    if (view() === "advanced" && !advReady()) return msg("err", "Save the profile first: Apply uses the saved file, so the command line can repeat it exactly.");
+    busy(true);
+    msg("wait", measures() ? "Measuring the real path, then applying… (about 10–20 s)" : "Applying…");
+    try {
+      const r = await api("/api/apply", formBody());
+      pageMsg(r.binding.warnings.length ? "warn" : "ok", `Applied ${r.binding.target.name} on port ${r.binding.port}.` + (r.binding.warnings.length ? "\n⚠ " + r.binding.warnings.join("\n⚠ ") : ""));
+      openPorts.add(r.binding.port); closeEdit();
+      refresh();
+    } catch (err) { msg("err", err.message); } finally { busy(false); }
+  });
+
+  $("dry-btn").addEventListener("click", async () => {
+    busy(true); msg("wait", "Building the plan…");
+    try {
+      const body = formBody();
+      if (view() === "advanced") { await advCheck(); if (!advYaml) throw new Error("fix the profile first"); body.profile_yaml = advYaml; }
+      const r = await api("/api/dryrun", body);
+      msg("info", ""); $("form-msg").className = "msg";
+      $("dry-out").innerHTML =
+        (r.preflight.length ? `<div class="msg show err">Would fail:\n${esc(r.preflight.join("\n"))}</div>` : "") +
+        (r.binding.warnings.length ? `<div class="warn">⚠ ${r.binding.warnings.map(esc).join("<br>⚠ ")}</div>` : "") +
+        `<details class="out"><summary>tc commands <span class="hint">(${r.commands.length})</span></summary><pre>${esc(r.commands.join("\n"))}</pre></details>` +
+        `<details class="out"><summary>/run/wanabee/haproxy.cfg</summary><pre>${esc(r.haproxy)}</pre></details>` +
+        `<div class="msg show ok">Dry run: nothing was changed.</div>`;
+    } catch (err) { msg("err", err.message); } finally { busy(false); }
+  });
+
+  // ---------------------------------------------------------------- adding and editing
+  // none: the list only · new: a new card holds Emulator Settings · editing: the card of selPort holds it
+  let mode = "none", selPort = null, links = [], firstStatus = true;
+  function setComp(v) {
+    document.querySelector(`input[name=comp][value=${v}]`).checked = true;
+    $("manual-fields").hidden = v !== "manual";
+  }
+  function fillFrom(b) {
+    const name = b.target.name;
+    if (![...$("profile").options].some((o) => o.value === name)) $("profile").insertAdjacentHTML("beforeend", `<option value="${esc(name)}">${esc(name)}</option>`);
+    document.querySelector("input[name=view][value=basic]").checked = true; $("basic").hidden = false; $("advanced").hidden = true; $("more").hidden = true;
+    $("profile").value = name; describe();
+    $("port").value = b.port; setBindIp(b.bind_ip || "", "all addresses (applied by an older version)");
+    const hp = (v) => (v || "").match(/^\[?(.*?)\]?:(\d+)$/);
+    const be = hp(b.backend), pr = hp(b.probe);
+    setBeMode(b.backend ? "proxy" : "existing");
+    $("be-ip").value = be ? be[1] : ""; $("be-port").value = be ? be[2] : "";
+    $("probe-ip").value = !b.backend && pr ? pr[1] : ""; $("probe-port").value = !b.backend && pr ? pr[2] : "";
+    setProto(b.backend ? "tcp" : b.protocol);
+    const bl = b.baseline || {}, manual = b.compensate !== "off" && bl.source === "manual";
+    setComp(manual ? "manual" : b.compensate);
+    const t = (x) => (x == null ? "" : fmtNum(x) + "ms");
+    $("b-rtt").value = manual ? t(bl.rtt_ms) : ""; $("b-jit").value = manual ? t(bl.jitter_ms) : "";
+    $("b-down").value = manual ? t(bl.down_ms) : ""; $("b-up").value = manual ? t(bl.up_ms) : "";
+    $("b-loss").value = bl.loss_pct ? fmtNum(bl.loss_pct) : "";
+    const saved = profiles.find((x) => x.name === name);
+    $("opt-samples").value = ""; $("opt-strict").checked = false;
+    // applied with a baseline loss (a More option): open it in Advanced, where that lives
+    if ($("b-loss").value) {
+      document.querySelector("input[name=view][value=advanced]").checked = true;
+      $("basic").hidden = true; $("advanced").hidden = false; $("more").hidden = false; $("more").open = true;
+    }
+    $("client").value = b.allow || "";
+    $("dry-out").innerHTML = ""; $("form-msg").className = "msg";
+    advShow(b.target_profile, b.profile_changed ? "" : name).catch(() => {});
+    updateCmd(); resetChecks();
+  }
+  function clearForm() {
+    document.querySelector("input[name=view][value=basic]").checked = true; $("basic").hidden = false; $("advanced").hidden = true; $("more").hidden = true;
+    $("profile").value = ""; describe();
+    ["port", "be-ip", "be-port", "probe-ip", "probe-port", "client", "b-rtt", "b-jit", "b-up", "b-down", "b-loss", "opt-samples"].forEach((id) => ($(id).value = ""));
+    $("opt-strict").checked = false; $("more").open = false;
+    fillAddrs(); setBeMode(haproxyOk ? "proxy" : "existing"); setProto("tcp");
+    setComp("continuous");
+    $("dry-out").innerHTML = ""; $("form-msg").className = "msg";
+    advLoad("").catch(() => {});
+    updateCmd(); resetChecks();
+  }
+  // what Apply will do, beside the buttons
+  function applyNote() {
+    const port = Number($("port").value);
+    $("apply-note").textContent = mode === "editing"
+      ? (port === selPort ? `Apply replaces the running :${selPort} emulation; until then it keeps running as it is.`
+                          : `Apply adds an emulation on :${port || "?"}; :${selPort} keeps running.`)
+      : "Cancel removes this card; nothing has been changed yet.";
+  }
+  function pageMsg(kind, text) { showMsg($("page-msg"), kind, text); }
+  function startEdit(port) {
+    const b = links.find((x) => x.port === port); if (!b || mode !== "none") return;
+    mode = "editing"; selPort = port; $("page-msg").className = "msg";
+    fillFrom(b); renderLinks(); $("profile").focus();
+  }
+  function startAdd() {
+    if (mode !== "none") return;
+    mode = "new"; selPort = null; $("page-msg").className = "msg";
+    clearForm(); renderLinks(); $("profile").focus();
+  }
+  function closeEdit() { mode = "none"; selPort = null; renderLinks(); }
+  $("add-btn").addEventListener("click", startAdd);
+  $("cancel-btn").addEventListener("click", () => { const p = selPort; closeEdit(); const t = p && document.querySelector(`[data-edit="${p}"]`); (t || $("add-btn")).focus(); });
+  // which cards are open (shown), by port
+  const openPorts = new Set();
+  $("show-all").addEventListener("click", () => { links.forEach((b) => openPorts.add(b.port)); renderLinks(); });
+  $("hide-all").addEventListener("click", () => { openPorts.clear(); renderLinks(); });
+
+  async function loadProfiles(select) {
+    profiles = await api("/api/profiles");
+    const opts = profiles.map((p) => `<option value="${esc(p.name)}">${esc(p.name)}</option>`).join("");
+    const keep = select ?? $("profile").value;
+    $("profile").innerHTML = `<option value="">— none —</option>` + opts;
+    $("adv-from").innerHTML = `<option value="">— none (start blank) —</option>` + opts;
+    $("profile").value = profiles.some((p) => p.name === keep) ? keep : "";
+    $("adv-from").value = profiles.some((p) => p.name === $("adv-name").value) ? $("adv-name").value : "";
+    describe();
+  }
+
+  $("clear-all").addEventListener("click", async () => {
+    await clearLinks($("clear-all"), {});
+  });
+
+  // Clearing can take a while (stopping HAProxy and wanabee-tune): the card's Clear button, or
+  // Clear all, shows an hourglass and the seconds so far until it's done, through every refresh.
+  const clearing = new Map(); // port, or "all" → started at
+  let clearTick = null;
+  function clearLabel(key) { return `${HG}Clearing… ${Math.floor((Date.now() - clearing.get(key)) / 1000)}s`; }
+  function paintClearing() {
+    for (const k of clearing.keys()) {
+      const btn = k === "all" ? $("clear-all") : document.querySelector(`[data-clear="${k}"]`);
+      if (btn) { btn.disabled = true; btn.innerHTML = clearLabel(k); }
+    }
+  }
+  async function clearLinks(btn, body) {
+    const key = body.port ?? "all";
+    clearing.set(key, Date.now()); document.body.classList.add("waiting"); $("clear-all").disabled = true;
+    pageMsg("wait", key === "all" ? "Clearing all emulations…" : `Clearing port ${key}…`);
+    paintClearing(); if (!clearTick) clearTick = setInterval(paintClearing, 1000);
+    try {
+      const r = await api("/api/clear", body);
+      pageMsg("ok", r.cleared && r.cleared.length ? `Cleared ${r.cleared.map((p) => ":" + p).join(", ")}.` : "Nothing to clear.");
+    } catch (err) { alertBox(err.message); }
+    finally {
+      clearing.delete(key);
+      if (!clearing.size) { clearInterval(clearTick); clearTick = null; document.body.classList.remove("waiting"); }
+      if (key === "all") { $("clear-all").innerHTML = "Clear all"; }
+      await refresh();
+    }
+  }
+  function alertBox(text) { pageMsg("err", text); }
+
+  // ---------------------------------------------------------------- the path diagram
+  // Live for the selected link (with its figures); otherwise a preview of what the form describes.
+  const prev = {};
+  function rateOf(b, d) {
+    const x = b.counters && b.counters[d]; if (!x) return null;
+    const key = b.port + d, p = prev[key];
+    const fresh = !p || p.packets !== x.packets;
+    const pps = p && x.packets >= p.packets ? (x.packets - p.packets) / Math.max(1, (Date.now() - p.at) / 1000) : (p ? p.pps : 0);
+    if (fresh) prev[key] = { ...x, at: Date.now(), pps };
+    return { ...x, pps: fresh ? pps : (p ? p.pps : 0) };
+  }
+  function livePath(b) { return pathHtml(b); }
+  function renderPath() { if (mode !== "none") $("path").innerHTML = pathHtml(null); }
+  function pathHtml(b) {
+    const node = (cls, k, v, sub) => `<div class="node ${cls}"><div class="k">${k}</div><div class="v">${esc(v)}</div><div class="s">${sub}</div></div>`;
+    let html;
+    if (b) {
+      const h = b.health || { level: "warn" };
+      const live = h.level === "bad" ? "" : "live";
+      const fe = b.bind_ip ? hostPort(b.bind_ip, b.port) : "all addresses:" + b.port;
+      const leg = (b.legs || {}).backend, rtt = leg ? leg[0] : b.baseline.rtt_ms;
+      const d = rateOf(b, "down"), u = rateOf(b, "up");
+      const row = (lbl, dir, c) => `<tr><td>${lbl}</td><td>${fmtNum(b.target[dir].delay_ms)}</td><td><b>${b.applied[dir].delay_ms.toFixed(2)}</b></td>` +
+        (c ? `<td>${c.packets.toLocaleString()}</td><td>${c.pps.toFixed(0)}</td><td>${c.dropped.toLocaleString()}</td><td>${c.backlog_pkts}</td>` : `<td colspan="4" style="color:var(--off)">qdisc missing</td>`) + `</tr>`;
+      html = `<div class="path">
+          <div class="node clients"><div style="font-weight:700">Clients</div><div class="s">${b.protocol === "udp" ? "UDP" : b.clients == null ? "connected: ?" : b.clients + " connected"}${b.allow ? "<br>only " + esc(b.allow) : ""}</div></div>
+          <div class="wire netem"><span class="tag">netem · ${esc(b.target.name)}</span><div class="bar"></div><span>applied ${b.applied.down.delay_ms.toFixed(2)} ms ↓ · ${b.applied.up.delay_ms.toFixed(2)} ms ↑</span></div>
+          ${b.backend ? node(live, "Frontend", fe, `${live ? "listening" : "check"} · ${esc(b.iface)}`) : node(live, "Local listener", fe, `${esc(b.iface)} · ${protoName(b.protocol)} · no proxy`)}
+          ${b.backend ? `<div class="wire"><span>HAProxy</span><div class="bar"></div></div>${node(live, "Backend", b.backend, leg ? `measured ${rtt.toFixed(2)} ms (${esc((b.leg_status || {}).backend || "tcp")})` : `baseline ${rtt.toFixed(2)} ms`)}`
+            : b.probe ? `<div class="wire"><span>real path</span><div class="bar" style="background:none;border-top:2px dashed #B8C2CF;height:0"></div></div>${node(live, "Measured to", b.probe, leg ? `${rtt.toFixed(2)} ms (${esc((b.leg_status || {}).backend || "tcp")})` : `baseline ${rtt.toFixed(2)} ms`)}` : ""}
+        </div>
+        <div class="pstats">
+          <div class="ne"><b class="t">netem on ${esc(b.iface)} · clients ⇄ ${b.backend ? "frontend" : "local listener"}</b>
+            <div class="tbl-wrap"><table><thead><tr><th></th><th>Target</th><th>Applied</th><th>Pkts</th><th>Pkt/s</th><th>Drop</th><th>Queue</th></tr></thead><tbody>
+              ${row("↓ delay ms", "down", d)}${row("↑ delay ms", "up", u)}
+              <tr><td>jitter σ ms</td><td>${fmtNum(b.target.down.jitter_ms)}</td><td><b>${b.applied.down.jitter_ms.toFixed(2)}</b></td><td colspan="4"></td></tr>
+            </tbody></table></div></div>
+          <div class="rp"><b class="t">Real path · ${b.backend ? "frontend ⇄ backend" : b.probe ? "this host ⇄ " + esc(b.probe) : "not measured"}</b>
+            <div><b>${rtt.toFixed(2)} ms</b> RTT</div>
+            <div>${b.baseline_oneway.down.delay_ms.toFixed(2)} ms each way · σ ${b.baseline.jitter_ms.toFixed(2)} ms</div>
+            <div class="hint" style="margin-top:4px">Compensation: ${esc(b.compensation_note)}</div></div>
+        </div>`;
+    } else {
+      const f = formBody(), basic = view() === "basic";
+      let p = null;
+      if (basic) p = profiles.find((x) => x.name === $("profile").value) || null;
+      else { try { p = advProfile(); } catch (e) { p = null; } }
+      const rtt = p ? fmtNum(p.down.delay_ms + p.up.delay_ms) + " ms round trip" : "no profile chosen";
+      const proxy = beMode() === "proxy", here = hostPort(f.bind_ip || "address", f.port || "port");
+      html = `<div class="path">
+          <div class="node clients"><div style="font-weight:700">Clients</div><div class="s">${f.client ? "only " + esc(f.client) : "anyone"}</div></div>
+          <div class="wire netem"><span class="tag">netem · ${esc(p ? p.name || "unsaved" : "—")}</span><div class="bar"></div><span>${rtt}</span></div>
+          ${proxy ? node("preview", "Frontend", here, `this host · ${esc(f.iface || "?")}`) : node("preview", "Local listener", here, `${esc(f.iface || "?")} · ${protoName(f.protocol)} · no proxy`)}
+          ${proxy ? `<div class="wire"><span>HAProxy</span><div class="bar"></div></div>${node("preview", "Backend", f.backend || "address:port", measures() ? "measured when applied" : "not measured")}`
+                  : f.probe ? `<div class="wire"><span>real path</span><div class="bar" style="background:none;border-top:2px dashed #B8C2CF;height:0"></div></div>${node("preview", "Measured to", f.probe, measures() ? "for compensation" : "not measured")}` : ""}
+        </div>`;
+    }
+    return html;
+  }
+
+  const CHEV = '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  // a card's top line and summary (the body is the figures, or Emulator Settings while editing)
+  function linkTop(b) {
+    const h = b.health || { level: "warn", reasons: [] };
+    const hText = { ok: "Running", warn: "Running · check", bad: "Not emulating" }[h.level];
+    const editing = mode === "editing" && b.port === selPort, open = editing || openPorts.has(b.port);
+    const tr = b.target.down.delay_ms + b.target.up.delay_ms, ar = b.applied.down.delay_ms + b.applied.up.delay_ms;
+    const busy = mode !== "none" && !editing ? ' disabled title="Finish or cancel the open edit first"' : "";
+    return `<div class="link-head">
+        <button type="button" class="secondary toggle" data-toggle="${b.port}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} details for :${b.port}"${editing ? " disabled" : ""}>${CHEV}${open ? "Hide" : "Show"}</button>
+        <span class="health ${h.level}">${hText}</span>
+        <span class="port">:${b.port}</span>
+        <span class="pill amber">${esc(b.target.name)}${b.profile_changed ? " (file changed since)" : ""}</span>
+        <span class="pill">${b.backend ? "→ " + esc(b.backend) : "no proxy · " + protoName(b.protocol)}</span>
+        <span class="pill">${esc(b.iface)}</span>
+        <span class="spacer"></span>
+        <span class="acts" style="display:flex;gap:8px;align-items:center">
+          <button class="secondary" type="button" data-log="${b.port}">Log</button>
+          ${editing ? '<span class="tag-edit">Editing</span>' : `<button class="secondary" type="button" data-edit="${b.port}"${busy}>Edit</button>`}
+          <button class="danger" type="button" data-clear="${b.port}"${clearing.has(b.port) || clearing.has("all") ? " disabled" : ""}>${clearing.has(b.port) ? "Clearing…" : "Clear"}</button></span>
+      </div>
+      <div class="sub">target ${fmtNum(tr)} ms RTT · applied ${ar.toFixed(2)} ms · ${b.protocol === "udp" ? "UDP" : (b.clients == null ? "?" : b.clients) + " client" + (b.clients === 1 ? "" : "s")} · compensation ${esc(b.compensation_note)} · since ${esc(b.applied_at.replace("T", " ").replace("+00:00", " UTC"))}</div>
+      ${h.reasons.length ? `<div class="reasons ${h.level === "bad" ? "bad" : "warn"}">${h.reasons.map((w) => "⚠ " + esc(w)).join("<br>")}</div>` : ""}`;
+  }
+  const NEW_TOP = `<div class="link-head"><span class="health" style="background:var(--mist);color:var(--muted)">New · not applied</span><span class="spacer"></span><span class="tag-edit">Editing</span></div>`;
+  // Cards are kept by key and updated in place, so the one holding Emulator Settings keeps its
+  // fields (and focus) while the list refreshes.
+  const cards = new Map();
+  function renderLinks() {
+    if (mode === "editing" && !links.some((x) => x.port === selPort)) { mode = "none"; selPort = null; } // cleared meanwhile
+    const running = links.filter((b) => !b.health || b.health.level !== "bad").length;
+    $("emu-count").hidden = !links.length; $("emu-count").textContent = `${running} running`;
+    ["show-all", "hide-all"].forEach((id) => ($(id).disabled = !links.length));
+    $("clear-all").disabled = !links.length || clearing.size > 0;
+    $("add-btn").disabled = mode !== "none";
+    $("add-btn").title = mode !== "none" ? "Finish or cancel the open edit first" : "";
+    const list = $("links"), form = $("apply-form");
+    const keys = (mode === "new" ? ["new"] : []).concat(links.map((b) => String(b.port)));
+    for (const [k, el] of cards) if (!keys.includes(k)) { if (el.contains(form)) $("form-home").appendChild(form); el.remove(); cards.delete(k); }
+    const empty = list.querySelector(".empty"); if (empty) empty.remove();
+    let prevEl = null;
+    for (const k of keys) {
+      let el = cards.get(k);
+      if (!el) { el = document.createElement("section"); el.innerHTML = '<div class="top"></div><div class="body"></div>'; cards.set(k, el); }
+      if ((prevEl ? prevEl.nextElementSibling : list.firstElementChild) !== el) prevEl ? prevEl.after(el) : list.prepend(el);
+      prevEl = el;
+      const b = links.find((x) => String(x.port) === k);
+      const holds = k === "new" ? mode === "new" : mode === "editing" && b.port === selPort;
+      const h = b ? (b.health || { level: "warn" }).level : "";
+      el.className = "card link" + (b ? " h-" + h : " new") + (holds ? " editing" : "");
+      el.setAttribute("aria-label", b ? `Port ${b.port}` : "New emulation");
+      const topHtml = b ? linkTop(b) : NEW_TOP;
+      if (el._top !== topHtml) { el._top = topHtml; el.querySelector(".top").innerHTML = topHtml; } // unchanged: keep focus
+      const body = el.querySelector(".body");
+      if (holds) {
+        if (!body.contains(form)) { body.innerHTML = ""; body._html = null; body.className = "body detail"; body.appendChild(form); }
+      } else {
+        if (body.contains(form)) $("form-home").appendChild(form);
+        const open = b && openPorts.has(b.port);
+        body.className = open ? "body detail" : "body";
+        const html = open ? livePath(b) : "";
+        if (body._html !== html) { body._html = html; body.innerHTML = html; }
+      }
+    }
+    if (!keys.length) list.innerHTML = `<div class="card empty">No emulations yet. Click Add to set one up.</div>`;
+    if (mode !== "none") applyNote();
+    paintClearing();
+  }
+  $("links").addEventListener("click", async (e) => {
+    const t = e.target.closest("button"); if (!t || t.disabled) return;
+    if (t.dataset.toggle) {
+      const port = Number(t.dataset.toggle);
+      openPorts.has(port) ? openPorts.delete(port) : openPorts.add(port);
+      renderLinks(); const again = document.querySelector(`[data-toggle="${port}"]`); if (again) again.focus();
+    } else if (t.dataset.edit) startEdit(Number(t.dataset.edit));
+    else if (t.dataset.log) openTool("log", Number(t.dataset.log));
+    else if (t.dataset.clear) await clearLinks(t, { port: Number(t.dataset.clear) });
+  });
+
+  async function refresh() {
+    try {
+      const s = await api("/api/status");
+      $("meta").textContent = `v${s.version}`;
+      $("host-meta").innerHTML = `<span><b>${esc(s.hostname || "this host")}</b> • default interface ${esc(s.default_iface)}</span>`;
+      if (firstStatus) { firstStatus = false; if (s.bindings.length) openPorts.add(s.bindings[0].port); }
+      links = s.bindings;
+      renderLinks();
+    } catch (err) {
+      if (!$("login").hidden) return;
+      $("links").innerHTML = `<div class="msg show err">Couldn't read status: ${esc(err.message)}</div>`;
+    }
+  }
+
+  // ---------------------------------------------------------------- Tools (the ⚙ menu)
+  // Host-wide actions. Each shows the wanabee command it matches, so the GUI and CLI stay in step.
+  const menu = $("gear-menu"), gear = $("gear");
+  function menuOpen(on) {
+    menu.hidden = !on; gear.setAttribute("aria-expanded", String(on));
+    if (on) menu.querySelector("button").focus();
+  }
+  gear.addEventListener("click", () => menuOpen(menu.hidden));
+  document.addEventListener("click", (e) => { if (!menu.hidden && !e.target.closest(".gear-wrap")) menuOpen(false); });
+  menu.addEventListener("keydown", (e) => {
+    const items = [...menu.querySelectorAll("button")], i = items.indexOf(document.activeElement);
+    if (e.key === "Escape") { menuOpen(false); gear.focus(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+  });
+  menu.addEventListener("click", (e) => { const b = e.target.closest("[data-tool]"); if (b) { menuOpen(false); openTool(b.dataset.tool); } });
+  const dlg = $("dlg");
+  $("dlg-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("close", () => { if (dlg.contains($("editor"))) { $("editor").hidden = true; $("editor-home").appendChild($("editor")); } profTool = false; });
+  const cli = (c) => `<p class="clicmd">CLI: ${c.map((x) => `<code>${esc(x)}</code>`).join(" · ")}</p>`;
+  let profTool = false;
+  function openTool(kind, arg) {
+    const body = $("dlg-body");
+    const title = { validate: "Validate config", measure: "Measure a path", log: "Conditions log", profiles: "Profiles", help: "Help", about: "About WANabee" }[kind];
+    $("dlg-title").textContent = title;
+    body.innerHTML = "";
+    if (!dlg.open) dlg.showModal();
+    ({ validate: toolValidate, measure: toolMeasure, log: toolLog, profiles: toolProfiles, help: toolHelp, about: toolAbout })[kind](body, arg);
+  }
+  function toolMsg(kind, text) { const el = $("tool-msg"); if (el) showMsg(el, kind, text); }
+
+  async function toolValidate(body) {
+    body.innerHTML = cli(["sudo wanabee validate"]) + `<div class="validate"><ul id="validate-list"><li>${HG}Checking…</li></ul></div>` +
+      `<div class="mini"><button type="button" class="secondary" id="val-again">Check again</button></div>`;
+    const run = async () => {
+      $("validate-list").innerHTML = `<li>${HG}Checking…</li>`;
+      try {
+        const rows = await api("/api/validate");
+        if (!$("validate-list")) return; // closed meanwhile
+        $("validate-list").innerHTML = rows.map((r) => `<li><span class="lvl ${r.level}">${r.level}</span><span>${esc(r.check)}${r.detail ? ` <span class="hint">${esc(r.detail)}</span>` : ""}</span></li>`).join("");
+      } catch (err) { if ($("validate-list")) $("validate-list").innerHTML = `<li>${esc(err.message)}</li>`; }
+    };
+    $("val-again").addEventListener("click", run); run();
+  }
+
+  function toolMeasure(body) {
+    body.innerHTML = `<p class="hint" style="margin-top:0">Times TCP connects to a host and port to measure the real path. Nothing on this host changes.</p>` +
+      `<p class="clicmd" id="mp-cli"></p>
+      <form id="mp-form" class="tool-row" novalidate>
+        <div><label for="mp-host">Host</label><input id="mp-host" spellcheck="false" aria-describedby="mp-fm"></div>
+        <div style="max-width:120px"><label for="mp-port">Port</label><input id="mp-port" type="number" min="1" max="65535" aria-describedby="mp-fm"></div>
+        <div style="max-width:140px"><label for="mp-samples">Samples <span class="hint">(50)</span></label><input id="mp-samples" type="number" min="1" max="1000" aria-describedby="mp-fm"></div>
+        <button class="primary" type="submit" id="mp-go">Measure</button>
+      </form>
+      <div class="fieldmsg" id="mp-fm" hidden></div>
+      <div class="msg" id="tool-msg" role="status" aria-live="polite"></div><div id="mp-out"></div>`;
+    const tgt = () => { const h = $("mp-host").value.trim(), p = $("mp-port").value.trim(); return h && p ? hostPort(h.replace(/^\[(.*)\]$/, "$1"), p) : ""; };
+    const upd = () => {
+      const c = ["wanabee baseline"]; if (tgt()) c[0] += " --backend " + shq(tgt());
+      if ($("mp-samples").value.trim()) c[0] += " --samples " + $("mp-samples").value.trim();
+      $("mp-cli").innerHTML = cli(c).replace(/^<p class="clicmd">|<\/p>$/g, "");
+    };
+    ["mp-host", "mp-port", "mp-samples"].forEach((id) => $(id).addEventListener("input", upd)); upd();
+    $("mp-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const h = $("mp-host").value.trim().replace(/^\[(.*)\]$/, "$1"), p = $("mp-port").value.trim(), n = $("mp-samples").value.trim();
+      const bad = !h || !(isV4(h) || isV6(h) || isHost(h)) ? "mp-host" : !isPort(p) ? "mp-port" : n && !(/^\d+$/.test(n) && +n >= 1 && +n <= 1000) ? "mp-samples" : "";
+      ["mp-host", "mp-port", "mp-samples"].forEach((id) => $(id).classList.toggle("invalid", id === bad));
+      $("mp-fm").hidden = !bad;
+      if (bad) { $("mp-fm").textContent = { "mp-host": "Enter an IPv4 or IPv6 address, or a host name.", "mp-port": "Enter a port from 1 to 65535.", "mp-samples": "Samples: a whole number from 1 to 1000." }[bad]; $(bad).focus(); return; }
+      $("mp-go").disabled = true; $("mp-out").innerHTML = "";
+      toolMsg("wait", `Measuring ${tgt()}…`);
+      try {
+        const r = await api("/api/baseline", { backend: tgt(), samples: n ? Number(n) : undefined });
+        if (!$("mp-out")) return;
+        const b = r.baseline, legs = r.report.legs || {};
+        if (r.report.backend_unanswered || !Object.keys(legs).length) toolMsg("warn", `No answer from ${tgt()}: nothing to measure.`);
+        else {
+          toolMsg("ok", `Real path RTT ${b.rtt_ms.toFixed(3)} ms · jitter σ ${b.jitter_ms.toFixed(3)} ms`);
+          $("mp-out").innerHTML = `<div class="tbl-wrap"><table><thead><tr><th>Leg</th><th>Median ms</th><th>Jitter σ ms</th><th>Samples</th><th>Failed</th><th>Method</th></tr></thead><tbody>` +
+            Object.entries(legs).map(([k, l]) => `<tr><td>${esc(k)}</td><td>${l.median_ms.toFixed(3)}</td><td>${l.jitter_ms.toFixed(3)}</td><td>${l.samples}</td><td>${l.failed}</td><td>${esc(l.method)}</td></tr>`).join("") + `</tbody></table></div>`;
+        }
+      } catch (err) { toolMsg("err", err.message); } finally { $("mp-go").disabled = false; }
+    });
+    $("mp-host").focus();
+  }
+
+  function toolLog(body, port) {
+    const ports = [...new Set(links.map((b) => b.port).concat(port ? [port] : []))].sort((a, b) => a - b);
+    body.innerHTML = `<p class="clicmd" id="lg-cli"></p>
+      <div class="tool-row">
+        <div><label for="lg-port">Port</label><select id="lg-port"><option value="">all</option>${ports.map((p) => `<option value="${p}">:${p}</option>`).join("")}</select></div>
+        <div><label for="lg-n">Last</label><select id="lg-n"><option>50</option><option selected>200</option><option>1000</option></select></div>
+        <button type="button" class="secondary" id="lg-go">Refresh</button>
+      </div>
+      <div class="msg" id="tool-msg" role="status" aria-live="polite"></div><div id="lg-out"></div>`;
+    if (port) $("lg-port").value = String(port);
+    const detail = (r) => {
+      const f = (o, ...k) => k.reduce((v, x) => (v == null ? v : v[x]), o);
+      if (r.event === "adjust") return `${r.profile || ""} RTT baseline ${(+f(r, "baseline", "rtt_ms") || 0).toFixed(2)} ms → delay ↓${f(r, "delay_ms", "down")} ↑${f(r, "delay_ms", "up")} ms`;
+      if (r.event === "baseline") return `RTT ${(+f(r, "baseline", "rtt_ms") || 0).toFixed(2)} ms σ ${(+f(r, "baseline", "jitter_ms") || 0).toFixed(2)} ms`;
+      return r.profile || "";
+    };
+    const run = async () => {
+      const p = $("lg-port").value, n = $("lg-n").value;
+      $("lg-cli").innerHTML = cli([`wanabee log${p ? " --port " + p : ""} -n ${n}`]).replace(/^<p class="clicmd">|<\/p>$/g, "");
+      toolMsg("wait", "Reading the log…");
+      try {
+        const r = await api("/api/log", { port: p ? Number(p) : undefined, n: Number(n) });
+        if (!$("lg-out")) return; // closed meanwhile
+        $("tool-msg").className = "msg";
+        $("lg-out").innerHTML = r.records.length
+          ? `<p class="hint">${esc(r.path)} · ${r.records.length} record${r.records.length === 1 ? "" : "s"}, newest first</p><div class="tbl-wrap"><table class="log"><thead><tr><th>Time</th><th>Event</th><th>By</th><th>Port</th><th>Detail</th></tr></thead><tbody>` +
+            r.records.slice().reverse().map((x) => `<tr><td>${esc(x.ts || "")}</td><td>${esc(x.event || "")}</td><td>${esc(x.actor || "-")}</td><td>${x.port ?? ""}</td><td>${esc(detail(x))}</td></tr>`).join("") + `</tbody></table></div>`
+          : `<p class="hint">No records${p ? " for :" + p : ""} yet.</p>`;
+      } catch (err) { toolMsg("err", err.message); }
+    };
+    ["lg-port", "lg-n"].forEach((id) => $(id).addEventListener("change", run));
+    $("lg-go").addEventListener("click", run); run();
+  }
+
+  function toolProfiles(body) {
+    profTool = true;
+    body.innerHTML = cli(["wanabee profiles", "wanabee show <name>", "wanabee validate /etc/wanabee/profiles/*.yaml"]) +
+      `<p class="hint" style="margin-top:0">Profiles are files in /etc/wanabee/profiles, shared by every emulation. A running emulation keeps the values it was applied with; changes apply the next time a profile is applied. Pristine copies of the shipped set are in /etc/wanabee/profiles/default.</p>
+      <div class="mini"><button type="button" class="primary" id="pf-new">New profile</button></div>
+      <div class="msg" id="tool-msg" role="status" aria-live="polite"></div>
+      <div id="pf-list"></div>`;
+    body.appendChild($("editor"));
+    $("pf-new").addEventListener("click", () => openEditor(null).then(() => $("editor").scrollIntoView({ block: "nearest" })));
+    $("pf-list").addEventListener("click", async (e) => {
+      const t = e.target.closest("button"); if (!t) return;
+      if (t.dataset.pedit) { await openEditor(t.dataset.pedit).catch((err) => edMsg("err", err.message)); $("editor").scrollIntoView({ block: "nearest" }); }
+      if (t.dataset.pdel) { await deleteProfile(t.dataset.pdel, t, toolMsg); loadProfTable(); }
+    });
+    loadProfTable();
+  }
+  async function loadProfTable() {
+    if (!$("pf-list")) return;
+    try {
+      const rows = await api("/api/profiles/check");
+      if (!$("pf-list")) return;
+      const inUse = (n) => links.filter((l) => l.target.name === n).map((l) => ":" + l.port);
+      $("pf-list").innerHTML = `<div class="tbl-wrap"><table class="log"><thead><tr><th>Profile</th><th>Check</th><th>In use</th><th>File</th><th></th></tr></thead><tbody>` +
+        rows.map((r) => `<tr><td><b>${esc(r.name)}</b></td>
+          <td>${r.ok ? (r.warnings.length ? `<span class="warn-t" title="${esc(r.warnings.join("\n"))}">${r.warnings.length} warning${r.warnings.length > 1 ? "s" : ""}</span>` : '<span class="ok-t">ok</span>') : `<span class="bad-t">error</span> <span class="hint">${esc(r.error)}</span>`}</td>
+          <td>${esc(inUse(r.name).join(" ")) || '<span class="hint">—</span>'}</td>
+          <td class="hint">${esc(r.path)}</td>
+          <td style="white-space:nowrap">${r.ok ? `<button type="button" class="secondary" style="min-height:32px;padding:4px 10px" data-pedit="${esc(r.name)}">Edit</button> <button type="button" class="danger" style="min-height:32px" data-pdel="${esc(r.name)}">Delete</button>` : ""}</td></tr>`).join("") +
+        `</tbody></table></div>`;
+    } catch (err) { toolMsg("err", err.message); }
+  }
+
+  async function toolHelp(body) {
+    const map = [["Add, then Apply (Use local HAProxy)", "sudo wanabee apply <profile> -p --frontend ADDRESS:PORT --backend HOST:PORT …"], ["Add, then Apply (No proxy)", "sudo wanabee apply <profile> -l --listener ADDRESS:PORT …"], ["Dry run", "sudo wanabee apply … --dry-run (or wanabee render)"],
+      ["The list of emulations", "wanabee status --watch"], ["Clear, Clear all", "sudo wanabee clear [--port N]"], ["Log on a card, ⚙ › Conditions log", "wanabee log [--port N] [-n N]"],
+      ["⚙ › Validate config", "sudo wanabee validate"], ["⚙ › Measure a path", "wanabee baseline --backend HOST:PORT"], ["⚙ › Profiles", "wanabee profiles · show · validate <file>"]];
+    body.innerHTML = `<p style="margin-top:0">Every action here is a <code>wanabee</code> command; each emulation's settings show the exact command Apply runs.</p>
+      <div class="tbl-wrap"><table class="log"><thead><tr><th>In the GUI</th><th>On the command line</th></tr></thead><tbody>${map.map(([a, b]) => `<tr><td>${esc(a)}</td><td><code>${esc(b)}</code></td></tr>`).join("")}</tbody></table></div>
+      <h3 class="sub-h" style="margin-top:16px">wanabee --help</h3><pre id="help-usage">${HG}</pre>`;
+    try { const u = (await api("/api/help")).usage; if ($("help-usage")) $("help-usage").textContent = u; } catch (err) { if ($("help-usage")) $("help-usage").textContent = err.message; }
+  }
+  async function toolAbout(body) {
+    body.innerHTML = `<p id="ab-head" style="margin-top:0">${HG}</p><h3 class="sub-h">Third-party components</h3><pre id="ab-notice" style="white-space:pre-wrap"></pre>`;
+    try {
+      const r = await api("/api/help");
+      if (!$("ab-head")) return;
+      $("ab-head").innerHTML = `<b>WANabee v${esc(r.version)}</b><br>${esc(r.copyright)} The full license is in LICENSE.` +
+        `<span class="ab-links"><a href="${esc(r.author_url)}" target="_blank" rel="noopener noreferrer"><svg class="brand" width="14" height="16" viewBox="0 0 448 512" aria-hidden="true"><path fill="#0A66C2" d="M64 32C28.7 32 0 60.7 0 96L0 416c0 35.3 28.7 64 64 64l320 0c35.3 0 64-28.7 64-64l0-320c0-35.3-28.7-64-64-64L64 32zm5 170.2l66.5 0 0 213.8-66.5 0 0-213.8zm71.7-67.7a38.5 38.5 0 1 1 -77 0 38.5 38.5 0 1 1 77 0zM317.9 416l0-104c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9l0 105.8-66.4 0 0-213.8 63.7 0 0 29.2 .9 0c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9l0 117.2-66.4 0z"/></svg>in/gregoryjbutler</a>` +
+        `<a href="${esc(r.repo_url)}" target="_blank" rel="noopener noreferrer"><svg class="brand" width="16" height="16" viewBox="0 0 512 512" aria-hidden="true"><path fill="#181717" d="M216.5 362.5c-66-8-112.5-55.5-112.5-117 0-25 9-52 24-70-6.5-16.5-5.5-51.5 2-66 20-2.5 47 8 63 22.5 19-6 39-9 63.5-9s44.5 3 62.5 8.5c15.5-14 43-24.5 63-22 7 13.5 8 48.5 1.5 65.5 16 19 24.5 44.5 24.5 70.5 0 61.5-46.5 108-113.5 116.5 17 11 28.5 35 28.5 62.5l0 52C323 491.5 335.5 500 350.5 494 441 459.5 512 369 512 257 512 115.5 397 0 255.5 0S0 115.5 0 257c0 111 70.5 203 165.5 237.5 13.5 5 26.5-4 26.5-17.5l0-40c-7 3-16 5-24 5-33 0-52.5-18-66.5-51.5-5.5-13.5-11.5-21.5-23-23-6-.5-8-3-8-6 0-6 10-10.5 20-10.5 14.5 0 27 9 40 27.5 10 14.5 20.5 21 33 21s20.5-4.5 32-16c8.5-8.5 15-16 21-21z"/></svg>/sector7g/WANabee</a></span>`;
+      $("ab-notice").textContent = r.notice;
+    } catch (err) { $("ab-head").textContent = err.message; }
+  }
+
+  async function start() {
+    const me = await api("/api/me").catch(() => ({}));
+    if (me.version) $("foot-ver").textContent = "v" + me.version;
+    if (!me.user) return showGate();
+    $("who-name").textContent = "Signed in as " + me.user; $("who").hidden = false;
+    try {
+      if (!started) { buildTable(); $("profile").addEventListener("change", describe); started = true; }
+      await Promise.all([loadProfiles(), loadIfaces()]);
+      $("app").hidden = false; $("gear-wrap").hidden = false; $("host-meta").classList.remove("off"); $("signin-brand").hidden = true;
+      refresh(); if (!timer) timer = setInterval(refresh, 2000);
+    } catch (err) { /* gate handles 401 */ }
+  }
+  start();
+})();
+</script>
+</body>
+</html>

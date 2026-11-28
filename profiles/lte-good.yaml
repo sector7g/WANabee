@@ -1,0 +1,16 @@
+# LTE in good coverage.
+# Round trip 50 ms; jitter 7 ms (paretonormal); 0.1% random loss.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: lte-good
+description: 4G/LTE, good signal, about 50 ms round trip, 40/10 Mbit/s
+down:
+  delay: 25ms
+  jitter: 7ms
+  distribution: paretonormal
+  rate: 40mbit
+  loss:
+    model: random
+    pct: 0.1%
+up:
+  inherit: down
+  rate: 10mbit

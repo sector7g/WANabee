@@ -1,0 +1,31 @@
+# Runs WANabee's automated tests (see docs/testing.md) on every push, and on demand from the
+# Actions tab. The result drives the "Tests" badge in README.md.
+name: Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Rust 1.97.0 with clippy
+        run: |
+          rustup toolchain install 1.97.0 --profile minimal --component clippy
+          rustup default 1.97.0
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Clippy
+        run: cargo clippy --locked --all-targets -- -D warnings

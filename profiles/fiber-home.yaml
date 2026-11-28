@@ -1,0 +1,13 @@
+# Home fiber to a nearby internet exchange.
+# Reference: Ookla H2 2025 put AT&T Fiber's US median latency at 18 ms.
+# Round trip 16 ms; jitter 1 ms; no loss.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: fiber-home
+description: Residential fiber (FTTH), about 16 ms round trip, symmetric 500 Mbit/s
+down:
+  delay: 8ms
+  jitter: 1ms
+  distribution: normal
+  rate: 500mbit
+up:
+  inherit: down

@@ -1,0 +1,17 @@
+# Legacy 3G (HSPA) data. Still useful as a worst case for mobile apps.
+# Round trip 220 ms; jitter 35 ms (paretonormal); bursty loss, about 2% on average in bursts of about 6.7 packets (Gilbert-Elliott).
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: 3g
+description: 3G mobile, about 220 ms round trip, 1.5 Mbit/500 kbit/s, bursty loss
+down:
+  delay: 110ms
+  jitter: 35ms
+  distribution: paretonormal
+  rate: 1500kbit
+  loss:
+    model: gemodel
+    p: 0.306%
+    r: 15%
+up:
+  inherit: down
+  rate: 500kbit

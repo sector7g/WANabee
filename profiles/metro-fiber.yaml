@@ -1,0 +1,12 @@
+# Two sites in the same metro area over dedicated business fiber.
+# Round trip 4 ms; jitter 0.5 ms; no loss.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: metro-fiber
+description: Same-metro business fiber, about 4 ms round trip, 1 Gbit/s
+down:
+  delay: 2ms
+  jitter: 0.5ms
+  distribution: normal
+  rate: 1gbit
+up:
+  inherit: down

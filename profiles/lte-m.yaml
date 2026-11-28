@@ -1,0 +1,16 @@
+# A battery-powered LTE-M device (trackers, wearables, alarm panels).
+# LTE-M is the lower-latency of the two cellular IoT technologies;
+# round trip 300 ms; jitter 50 ms (paretonormal); 0.5% random loss; 300 kbit/s each way.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: lte-m
+description: LTE-M (Cat-M1) IoT device, about 300 ms round trip, 300 kbit/s
+down:
+  delay: 150ms
+  jitter: 50ms
+  distribution: paretonormal
+  rate: 300kbit
+  loss:
+    model: random
+    pct: 0.5%
+up:
+  inherit: down

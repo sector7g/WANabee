@@ -1,0 +1,16 @@
+# An on-premises 5G campus network (factory, warehouse, hospital) with the server on site:
+# the target for AGVs, PLC-to-cloud control and real-time telemetry.
+# Round trip 8 ms; jitter 1 ms; 0.001% random loss; 100 Mbit/s.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: private-5g
+description: Private 5G / industrial wireless, about 8 ms round trip, tight jitter
+down:
+  delay: 4ms
+  jitter: 1ms
+  distribution: normal
+  rate: 100mbit
+  loss:
+    model: random
+    pct: 0.001%
+up:
+  inherit: down

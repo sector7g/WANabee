@@ -1,0 +1,18 @@
+# Los Angeles to Tokyo over a carrier backbone.
+# Reference: Verizon's transpacific backbone averages about 112 ms.
+# Round trip 120 ms; jitter 4 ms; bursty loss, about 0.2% on average in bursts of about 3.3 packets (Gilbert-Elliott); 50/20 Mbit/s.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: transpacific
+description: US West Coast <-> Japan, about 120 ms round trip
+down:
+  delay: 60ms
+  jitter: 4ms
+  distribution: normal
+  rate: 50mbit
+  loss:
+    model: gemodel
+    p: 0.0601%
+    r: 30%
+up:
+  inherit: down
+  rate: 20mbit

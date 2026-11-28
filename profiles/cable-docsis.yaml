@@ -1,0 +1,16 @@
+# Home cable broadband, idle (no upstream congestion; see uplink-bufferbloat for that).
+# Round trip 20 ms; jitter 2 ms; 0.02% random loss.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: cable-docsis
+description: Residential cable (DOCSIS 3.1), about 20 ms round trip, 300/20 Mbit/s
+down:
+  delay: 10ms
+  jitter: 2ms
+  distribution: normal
+  rate: 300mbit
+  loss:
+    model: random
+    pct: 0.02%
+up:
+  inherit: down
+  rate: 20mbit

@@ -1,0 +1,16 @@
+# The worst a network may be and still meet ITU-T Y.1541 QoS class 0, the class for VoIP and
+# video conferencing: mean one-way delay 100 ms, delay variation 50 ms (99.9th percentile above
+# the minimum), loss 1 in 1000. Jitter σ 16 ms puts the 99.9th percentile about 50 ms above the mean.
+# If an application fails here, it fails on networks that meet the standard.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: itu-class0-limit
+description: At the limit of ITU-T Y.1541 class 0 (real-time, jitter-sensitive), 100 ms one way, 0.1% loss
+down:
+  delay: 100ms
+  jitter: 16ms
+  distribution: normal
+  loss:
+    model: random
+    pct: 0.1%
+up:
+  inherit: down

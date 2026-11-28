@@ -1,0 +1,17 @@
+# 5G fixed wireless access (a home 5G gateway).
+# Reference: Ookla Q3 2025 median FWA latency was 54 ms (Verizon) to 67 ms (AT&T).
+# Round trip 56 ms; jitter 8 ms (paretonormal); 0.1% random loss.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: 5g-fwa
+description: 5G fixed wireless home internet, about 56 ms round trip, 200/20 Mbit/s
+down:
+  delay: 28ms
+  jitter: 8ms
+  distribution: paretonormal
+  rate: 200mbit
+  loss:
+    model: random
+    pct: 0.1%
+up:
+  inherit: down
+  rate: 20mbit

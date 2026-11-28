@@ -1,0 +1,15 @@
+# New York to Los Angeles (or similar) over a tier-1 backbone.
+# Round trip 70 ms; jitter 3 ms; 0.02% random loss; 100 Mbit/s.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: cross-country-us
+description: US coast to coast over a carrier backbone, about 70 ms round trip
+down:
+  delay: 35ms
+  jitter: 3ms
+  distribution: normal
+  rate: 100mbit
+  loss:
+    model: random
+    pct: 0.02%
+up:
+  inherit: down

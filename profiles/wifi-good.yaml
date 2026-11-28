@@ -1,0 +1,12 @@
+# One uncongested 5 GHz Wi-Fi hop. Combine mentally with the access link behind it;
+# on its own it isolates what a clean wireless hop adds.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: wifi-good
+description: Good 5 GHz Wi-Fi hop, about 6 ms round trip, 300 Mbit/s
+down:
+  delay: 3ms
+  jitter: 1ms
+  distribution: paretonormal
+  rate: 300mbit
+up:
+  inherit: down

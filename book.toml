@@ -1,0 +1,29 @@
+# The WANabee manual, built from docs/ by mdBook and published with GitHub Pages
+# (.github/workflows/pages.yml). Build it locally with `mdbook build`; the site lands in book/.
+
+[book]
+title = "WANabee"
+description = "WAN emulation for TCP and UDP services, accurate to the target"
+authors = ["Gregory Butler", "Sector 7G Consulting LLC"]
+language = "en"
+src = "docs"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+# Renders the $...$ and $$...$$ math in the pages, the same notation GitHub renders.
+[preprocessor.katex]
+after = ["links"]
+
+[output.html]
+site-url = "/WANabee/"
+git-repository-url = "https://github.com/sector7g/WANabee"
+git-repository-icon = "fa-github"
+edit-url-template = "https://github.com/sector7g/WANabee/edit/HEAD/{path}"
+default-theme = "light"
+preferred-dark-theme = "navy"
+no-section-label = true
+
+[output.html.search]
+limit-results = 20

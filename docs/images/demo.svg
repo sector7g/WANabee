@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="660" viewBox="0 0 1100 660" role="img" aria-label="Two WANabees demonstrating continuous compensation. A client connects to WANabee A, which targets an 80 ms round trip. A's backend is WANabee B, which plays the real network, first adding 20 ms, then 40 ms, then 20 ms again. A measures B and adjusts what it adds, from 60 ms to 40 ms and back, so after each change the client's round trip returns to 80 ms within about a minute. The chart is an illustration, not a measurement." xmlns:c2pa="http://c2pa.org/manifest">
+  <title>Continuous Compensation Illustrated</title>
+  <defs>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #0B1F3A; }
+      .h { font-size: 20px; font-weight: 700; }
+      .lbl { font-size: 15px; font-weight: 700; }
+      .sub { font-size: 12.5px; fill: #4A5568; }
+      .ax { font-size: 12px; fill: #4A5568; }
+      .box { fill: #FFFFFF; stroke: #0B1F3A; stroke-width: 2; }
+      .host { fill: #EEF1F5; stroke: #0B1F3A; stroke-width: 2; }
+    </style>
+    <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#1F7A4D"/></marker>
+  </defs>
+  <rect x="1" y="1" width="1098" height="658" rx="16" fill="#FFFFFF" stroke="#D5DBE3" stroke-width="2"/>
+  <text class="h" x="30" y="44">Continuous Compensation Illustrated</text>
+  <text class="sub" x="30" y="66">Two WANabees: one plays the network, the other compensates for it</text>
+
+  <!-- chain -->
+  <path d="M150 150 H240" stroke="#F5A524" stroke-width="9" stroke-linecap="round"/>
+  <path d="M470 150 H560" stroke="#8A96A6" stroke-width="9" stroke-linecap="round"/>
+  <path d="M790 150 H880" stroke="#8A96A6" stroke-width="4" stroke-linecap="round"/>
+
+  <rect class="box" x="40" y="105" width="110" height="90" rx="12"/>
+  <text class="lbl" x="95" y="145" text-anchor="middle">Client</text>
+  <text class="sub" x="95" y="165" text-anchor="middle">measures the</text>
+  <text class="sub" x="95" y="181" text-anchor="middle">round trip</text>
+
+  <rect class="host" x="240" y="80" width="230" height="140" rx="14"/>
+  <g transform="translate(252,88) scale(0.62) translate(0,6)">
+<path d="M27.5 -0.5 Q32 -3.5 36.5 -0.5 M23.5 -3.5 Q32 -9 40.5 -3.5" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="19" cy="30" rx="11" ry="7.5" fill="#E3E9F2" stroke="#0B1F3A" stroke-width="3.4" transform="rotate(-25 19 30)"/>
+<ellipse cx="45" cy="30" rx="11" ry="7.5" fill="#E3E9F2" stroke="#0B1F3A" stroke-width="3.4" transform="rotate(25 45 30)"/>
+<ellipse cx="32" cy="39" rx="13" ry="16" fill="#F5A524" stroke="#0B1F3A" stroke-width="3.4"/>
+<path d="M20 35 H44 M19.6 43 H44.4" stroke="#0B1F3A" stroke-width="4.4"/>
+<path d="M32 55 V60" stroke="#0B1F3A" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="32" cy="18" r="6.5" fill="#0B1F3A"/>
+<path d="M29 13 L25.5 7 M35 13 L38.5 7" stroke="#0B1F3A" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="25" cy="6" r="3" fill="#F5A524" stroke="#0B1F3A" stroke-width="2"/>
+<circle cx="39" cy="6" r="3" fill="#F5A524" stroke="#0B1F3A" stroke-width="2"/>
+</g>
+  <text class="lbl" x="355" y="108" text-anchor="middle">WANabee A</text>
+  <text class="sub" x="355" y="128" text-anchor="middle">the one being tested</text>
+  <text class="sub" x="355" y="156" text-anchor="middle">target: 80 ms round trip</text>
+  <text class="sub" x="355" y="174" text-anchor="middle">continuous compensation</text>
+  <text class="sub" x="355" y="200" text-anchor="middle" style="fill:#0B1F3A;font-weight:700">adds 60 ms, then 40, then 60</text>
+
+  <rect class="host" x="560" y="80" width="230" height="140" rx="14" style="fill:#F4F6F9;stroke:#8A96A6"/>
+  <g transform="translate(572,88) scale(0.62) translate(0,6)">
+<path d="M27.5 -0.5 Q32 -3.5 36.5 -0.5 M23.5 -3.5 Q32 -9 40.5 -3.5" fill="none" stroke="#F5A524" stroke-width="2.6" stroke-linecap="round"/>
+<ellipse cx="19" cy="30" rx="11" ry="7.5" fill="#E3E9F2" stroke="#0B1F3A" stroke-width="3.4" transform="rotate(-25 19 30)"/>
+<ellipse cx="45" cy="30" rx="11" ry="7.5" fill="#E3E9F2" stroke="#0B1F3A" stroke-width="3.4" transform="rotate(25 45 30)"/>
+<ellipse cx="32" cy="39" rx="13" ry="16" fill="#F5A524" stroke="#0B1F3A" stroke-width="3.4"/>
+<path d="M20 35 H44 M19.6 43 H44.4" stroke="#0B1F3A" stroke-width="4.4"/>
+<path d="M32 55 V60" stroke="#0B1F3A" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="32" cy="18" r="6.5" fill="#0B1F3A"/>
+<path d="M29 13 L25.5 7 M35 13 L38.5 7" stroke="#0B1F3A" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="25" cy="6" r="3" fill="#F5A524" stroke="#0B1F3A" stroke-width="2"/>
+<circle cx="39" cy="6" r="3" fill="#F5A524" stroke="#0B1F3A" stroke-width="2"/>
+</g>
+  <text class="lbl" x="675" y="108" text-anchor="middle">WANabee B</text>
+  <text class="sub" x="675" y="128" text-anchor="middle">plays the real network</text>
+  <text class="sub" x="675" y="156" text-anchor="middle">compensation off</text>
+  <text class="sub" x="675" y="200" text-anchor="middle" style="fill:#0B1F3A;font-weight:700">adds 20 ms, then 40, then 20</text>
+
+  <rect class="box" x="880" y="105" width="180" height="90" rx="12"/>
+  <text class="lbl" x="970" y="145" text-anchor="middle">Server</text>
+  <text class="sub" x="970" y="165" text-anchor="middle">e.g. a web server</text>
+
+  <path d="M400 220 V250 H675 V226" fill="none" stroke="#1F7A4D" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#ag)"/>
+  <text class="sub" x="537" y="270" text-anchor="middle" style="fill:#1F7A4D">A measures B every 0.2 s, as its real path</text>
+
+  <!-- chart -->
+  <text class="lbl" x="30" y="330">What you should see</text>
+  <text class="sub" x="190" y="330">round trip in ms over six minutes (an illustration of the behavior, not a measurement)</text>
+
+  <g stroke="#E3E9F2" stroke-width="1">
+    <line x1="90" y1="551.8" x2="1050" y2="551.8"/>
+    <line x1="90" y1="513.6" x2="1050" y2="513.6"/>
+    <line x1="90" y1="475.5" x2="1050" y2="475.5"/>
+    <line x1="90" y1="399.1" x2="1050" y2="399.1"/>
+  </g>
+  <line x1="90" y1="590" x2="1050" y2="590" stroke="#8A96A6" stroke-width="1.5"/>
+  <line x1="90" y1="370" x2="90" y2="590" stroke="#8A96A6" stroke-width="1.5"/>
+  <text class="ax" x="80" y="594" text-anchor="end">0</text>
+  <text class="ax" x="80" y="556" text-anchor="end">20</text>
+  <text class="ax" x="80" y="518" text-anchor="end">40</text>
+  <text class="ax" x="80" y="480" text-anchor="end">60</text>
+  <text class="ax" x="80" y="441" text-anchor="end">80</text>
+  <text class="ax" x="80" y="403" text-anchor="end">100</text>
+  <text class="ax" x="90" y="610" text-anchor="middle">0</text>
+  <text class="ax" x="410" y="610" text-anchor="middle">2 min</text>
+  <text class="ax" x="730" y="610" text-anchor="middle">4 min</text>
+  <text class="ax" x="1050" y="610" text-anchor="middle">6 min</text>
+  <text class="sub" x="410" y="386" text-anchor="middle">B → 40 ms</text>
+  <text class="sub" x="730" y="386" text-anchor="middle">B → 20 ms</text>
+  <line x1="410" y1="392" x2="410" y2="590" stroke="#D5DBE3" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="730" y1="392" x2="730" y2="590" stroke="#D5DBE3" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <!-- target -->
+  <line x1="90" y1="437.3" x2="1050" y2="437.3" stroke="#1F7A4D" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <!-- B: real path -->
+  <path d="M90 551.8 H410 V513.6 H730 V551.8 H1050" fill="none" stroke="#8A96A6" stroke-width="3"/>
+  <!-- A: applied -->
+  <path d="M90 475.5 H418 C450 485, 490 510, 545 513.6 H738 C770 503, 810 478, 865 475.5 H1050" fill="none" stroke="#F5A524" stroke-width="3.5"/>
+  <!-- client total -->
+  <path d="M90 437.3 H410 V399.1 H418 C450 409, 490 434, 545 437.3 H730 V475.5 H738 C770 465, 810 440, 865 437.3 H1050" fill="none" stroke="#0B1F3A" stroke-width="3.5"/>
+
+  <!-- legend -->
+  <g transform="translate(90 636)">
+    <line x1="0" y1="-4" x2="34" y2="-4" stroke="#0B1F3A" stroke-width="3.5"/><text class="sub" x="42" y="0" style="fill:#0B1F3A">what the client gets</text>
+    <line x1="210" y1="-4" x2="244" y2="-4" stroke="#1F7A4D" stroke-width="1.5" stroke-dasharray="6 5"/><text class="sub" x="252" y="0">target, 80 ms</text>
+    <line x1="380" y1="-4" x2="414" y2="-4" stroke="#F5A524" stroke-width="3.5"/><text class="sub" x="422" y="0">what A adds</text>
+    <line x1="540" y1="-4" x2="574" y2="-4" stroke="#8A96A6" stroke-width="3"/><text class="sub" x="582" y="0">the "real network" (B)</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo1ZTJlYWEzZC0xMTIzLTQ3ZGItYmMyZS0wZmYyNWUyYWMzNWEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFBL6PRcSHjUqdxStv44WSUAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo4YTdjMWExMy03NDJjLTQ3NjktYWJmZS02ODU2OTk3YWFiNzFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoIZDJMicIEy0u3NHN9yQD9gAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg//ppr81GpmCFH9sWp70AmL0zK5Iydv4y89ArzfFPP5qkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaIN3Dscmx2uSazocNjCd62cAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIG0Oz55RyZ5scFT3z44H31ObwCLfX4EyESVGz7XR8m7MZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSGIZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjVlMmVhYTNkLTExMjMtNDdkYi1iYzJlLTBmZjI1ZTJhYzM1YS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmU3MzM2YTQzLWU4OGYtNDc4Ny1iZGFiLWI1NzlhZDE2ZWZhM3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD/+mmvzUamYIUf2xanvQCYvTMrkjJ2/jLz0CvN8U8/mqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg61XArCBEx4c46Jv7Capuld5Nk95vXQVuRWGPZtd7rLSiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggtP8mAX3r2M7r7Slmpr3MMtGobFeOPVx+3fn4kT+iFoV0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFBwqoTFoE7Y7yQ5Z9hF+S6+63MUO2OF0LXBSg+VFrP4UhLMLeZzRoRAMX7KPbPRJbiWCacDGMVm/mj38iAMkdo=</c2pa:manifest></metadata></svg>

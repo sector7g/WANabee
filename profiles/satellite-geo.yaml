@@ -1,0 +1,18 @@
+# GEO satellite broadband (HughesNet/Viasat-class).
+# Reference: Ookla Q1 2025 medians of 683 ms (HughesNet) and 684 ms (Viasat).
+# Round trip 680 ms; jitter 20 ms; bursty loss, about 0.5% on average in bursts of about 5 packets (Gilbert-Elliott).
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: satellite-geo
+description: Geostationary satellite broadband, about 680 ms round trip, 50/4 Mbit/s
+down:
+  delay: 340ms
+  jitter: 20ms
+  distribution: normal
+  rate: 50mbit
+  loss:
+    model: gemodel
+    p: 0.101%
+    r: 20%
+up:
+  inherit: down
+  rate: 4mbit

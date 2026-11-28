@@ -1,0 +1,16 @@
+# A crowded 2.4 GHz channel (apartment building, many neighbors): airtime contention and
+# link-layer retries add delay in spikes; what the retries don't recover is lost.
+# Round trip 24 ms; jitter 4 ms with a heavy tail (paretonormal); 1% random loss; 20 Mbit/s.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: wifi-congested
+description: Busy 2.4 GHz Wi-Fi, about 24 ms round trip, spiky jitter, 1% residual loss
+down:
+  delay: 12ms
+  jitter: 4ms
+  distribution: paretonormal
+  rate: 20mbit
+  loss:
+    model: random
+    pct: 1%
+up:
+  inherit: down

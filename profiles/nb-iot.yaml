@@ -1,0 +1,18 @@
+# An NB-IoT device using coverage enhancement (repetitions), e.g. a meter in a basement.
+# Reference: field tests averaged 2 to 4 s transmission delay; the 3GPP target is 10 s for exception reports.
+# Round trip 4 s; jitter 0.6 s; 1% random loss; 60 kbit/s down, 20 kbit/s up.
+# Expect many TCP protocols to time out: that is often the point of testing with it.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: nb-iot
+description: NB-IoT device in deep coverage, seconds of delay, tens of kbit/s
+down:
+  delay: 2000ms
+  jitter: 600ms
+  distribution: normal
+  rate: 60kbit
+  loss:
+    model: random
+    pct: 1%
+up:
+  inherit: down
+  rate: 20kbit

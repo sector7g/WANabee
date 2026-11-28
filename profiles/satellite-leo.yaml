@@ -1,0 +1,19 @@
+# LEO satellite broadband.
+# Reference: Starlink reported a 25.7 ms US median peak-hour latency (mid-2025); Ookla's
+# multi-server medians were about 37 to 45 ms. Round trip 40 ms; jitter 6 ms (paretonormal);
+# bursty loss, about 0.2% on average in bursts of about 2.5 packets (Gilbert-Elliott) (satellite handovers).
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: satellite-leo
+description: Low-earth-orbit satellite (Starlink-class), about 40 ms round trip, 150/20 Mbit/s
+down:
+  delay: 20ms
+  jitter: 6ms
+  distribution: paretonormal
+  rate: 150mbit
+  loss:
+    model: gemodel
+    p: 0.0802%
+    r: 40%
+up:
+  inherit: down
+  rate: 20mbit

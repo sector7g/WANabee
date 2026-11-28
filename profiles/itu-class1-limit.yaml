@@ -1,0 +1,15 @@
+# ITU-T Y.1541 QoS class 1: mean one-way delay 400 ms, delay variation 50 ms, loss 1 in 1000;
+# 400 ms is also ITU-T G.114's upper bound for network planning. Interactive voice is poor here
+# but must still work.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: itu-class1-limit
+description: At the limit of ITU-T Y.1541 class 1 (real-time, global paths), 400 ms one way, 0.1% loss
+down:
+  delay: 400ms
+  jitter: 16ms
+  distribution: normal
+  loss:
+    model: random
+    pct: 0.1%
+up:
+  inherit: down

@@ -1,0 +1,17 @@
+# 5G SA in good coverage to a nearby server.
+# Reference: Ookla measured 38 ms median multi-server latency on T-Mobile's mature 5G SA (2025).
+# Round trip 30 ms; jitter 4 ms (paretonormal); 0.05% random loss.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: 5g-good
+description: 5G standalone, good signal, about 30 ms round trip, 300/30 Mbit/s
+down:
+  delay: 15ms
+  jitter: 4ms
+  distribution: paretonormal
+  rate: 300mbit
+  loss:
+    model: random
+    pct: 0.05%
+up:
+  inherit: down
+  rate: 30mbit

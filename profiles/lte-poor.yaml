@@ -1,0 +1,17 @@
+# LTE at the cell edge or indoors: retransmissions and scheduling delays.
+# Round trip 150 ms; jitter 25 ms (paretonormal); bursty loss, about 2% on average in bursts of about 6.7 packets (Gilbert-Elliott).
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: lte-poor
+description: 4G/LTE, poor signal, about 150 ms round trip, 3/1 Mbit/s, bursty loss
+down:
+  delay: 75ms
+  jitter: 25ms
+  distribution: paretonormal
+  rate: 3mbit
+  loss:
+    model: gemodel
+    p: 0.306%
+    r: 15%
+up:
+  inherit: down
+  rate: 1mbit

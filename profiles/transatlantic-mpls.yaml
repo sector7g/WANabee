@@ -1,0 +1,18 @@
+# New York to London over an enterprise MPLS service.
+# Reference: Verizon's transatlantic backbone averages about 70 ms; access tails add the rest.
+# Round trip 80 ms; jitter 4 ms; bursty loss, about 0.1% on average in bursts of about 3.3 packets (Gilbert-Elliott); 50/20 Mbit/s.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: transatlantic-mpls
+description: US East <-> Western Europe over a business MPLS circuit, about 80 ms round trip
+down:
+  delay: 40ms
+  jitter: 4ms
+  distribution: normal
+  rate: 50mbit
+  loss:
+    model: gemodel
+    p: 0.03%
+    r: 30%
+up:
+  inherit: down
+  rate: 20mbit

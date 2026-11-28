@@ -1,0 +1,24 @@
+WANabee
+© 2026 Gregory Butler & Sector 7G Consulting LLC
+Licensed under the MIT License (see LICENSE).
+
+Third-party components compiled into the WANabee programs, all under permissive
+licenses; their full texts are in each crate's source (see Cargo.lock for versions):
+
+  serde, serde_json, itoa, memchr, zmij        MIT or Apache-2.0 (memchr: also Unlicense)
+  rustls, rustls-pki-types                     Apache-2.0, ISC or MIT
+  rustls-webpki, untrusted                     ISC
+  ring                                         Apache-2.0 and ISC
+  subtle                                       BSD-3-Clause
+  zeroize, getrandom, libc, cfg-if, once_cell  MIT or Apache-2.0
+
+Build-time only (not shipped in the binaries): serde_derive, proc-macro2, quote,
+syn, unicode-ident (MIT or Apache-2.0, and Unicode-3.0), cc, shlex.
+
+At run time WANabee uses the host's own glibc and Linux-PAM (libpam.so.0, loaded
+with dlopen); neither is distributed with WANabee.
+
+The LinkedIn and GitHub icons in the web GUI are from Font Awesome Free 7.3.1 by Fonticons, Inc.
+(https://fontawesome.com), licensed under CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/). LinkedIn and GitHub are trademarks of their
+respective owners; the icons are used only to link to WANabee's author and repository.

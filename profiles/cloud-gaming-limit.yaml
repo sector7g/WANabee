@@ -1,0 +1,16 @@
+# NVIDIA requires under 80 ms of network latency to a GeForce NOW data center (under 40 ms
+# recommended). This sits at that limit with realistic jitter: a stress test for game streaming,
+# remote desktops and other interactive video. Round trip 80 ms; jitter 5 ms; 0.1% random loss; 50 Mbit/s.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: cloud-gaming-limit
+description: At the limit for cloud gaming, 80 ms round trip with jitter and light loss
+down:
+  delay: 40ms
+  jitter: 5ms
+  distribution: normal
+  rate: 50mbit
+  loss:
+    model: random
+    pct: 0.1%
+up:
+  inherit: down

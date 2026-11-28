@@ -1,0 +1,10 @@
+# Latency only: a fixed delay and nothing else, for isolating the effect of round-trip time.
+# Values are end-to-end targets: delay is one way, so the round trip is twice the delay.
+name: rtt-20
+description: Latency only, 20 ms round trip (10 ms each way); no jitter, rate limit or loss
+down:
+  delay: 10ms
+  jitter: 0ms
+  distribution: normal
+up:
+  inherit: down
