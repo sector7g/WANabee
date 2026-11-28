@@ -94,10 +94,11 @@ You need an x86_64 Linux host with systemd and glibc 2.35 or later (Debian 12+, 
 WANabee is tested on Debian 13 with HAProxy 3.0. [Installation](docs/installation.md) lists the
 packages it needs, and `install.sh` checks for all of them.
 
-Download the latest release (three programs, `install.sh`, `uninstall.sh` and the `profiles/`
-folder) to the host, then:
+Download the `.tar.gz` file from the [latest release](https://github.com/sector7g/WANabee/releases/latest)
+to the host, then:
 
 ```sh
+tar xzf wanabee-*-x86_64-linux.tar.gz && cd wanabee-*/
 sudo ./install.sh          # checks prerequisites and installs; enables nothing at boot
 wanabee validate           # is this host ready?
 wanabee profiles           # what can be emulated

@@ -44,20 +44,26 @@ when an emulation needs it and stops it afterwards.
 
 ## Install
 
-Put the release files together in one folder on the host:
+Download the `.tar.gz` file from the
+[latest release](https://github.com/sector7g/WANabee/releases/latest) to the host. Each release
+also has a `.sha256` file to check the download against (`sha256sum -c`). Unpacked, it's one
+folder:
 
 ```
-wanabee
-wanabee-tune
-wanabee-web
-install.sh
-uninstall.sh
-profiles/
+wanabee-X.Y.Z/
+  wanabee            the command line
+  wanabee-tune       continuous compensation
+  wanabee-web        the web GUI
+  install.sh
+  uninstall.sh
+  profiles/          the 30 shipped profiles
+  LICENSE, NOTICE
 ```
 
-Then:
+To unpack it and install:
 
 ```sh
+tar xzf wanabee-*-x86_64-linux.tar.gz && cd wanabee-*/
 sudo ./install.sh
 wanabee validate
 ```
