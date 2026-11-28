@@ -1,0 +1,72 @@
+# Builds the WANabee manual from docs/ with mdBook (book.toml) and publishes it with GitHub Pages
+# at https://sector7g.github.io/WANabee/.
+#
+# While the repository is private, the site is built but not published: download the
+# "github-pages" artifact from the run to look at it. Once the repository is public, and Pages is
+# set to "GitHub Actions" under Settings > Pages, every push publishes the site.
+name: Docs site
+
+on:
+  push:
+    branches: [master, main]
+    paths: ["docs/**", "book.toml", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  MDBOOK_VERSION: "0.4.52"
+  MDBOOK_KATEX_VERSION: "0.9.4"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Cache the mdBook tools
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/mdbook*
+          key: mdbook-${{ env.MDBOOK_VERSION }}-katex-${{ env.MDBOOK_KATEX_VERSION }}
+
+      - name: Install mdBook and mdBook-KaTeX
+        if: steps.tools.outputs.cache-hit != 'true'
+        run: |
+          cargo install --locked mdbook --version "=${MDBOOK_VERSION}"
+          cargo install --locked mdbook-katex --version "=${MDBOOK_KATEX_VERSION}"
+
+      - name: Build the site
+        run: mdbook build
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: book
+
+  deploy:
+    # Only a public repository publishes; a private one stops after the build.
+    if: ${{ !github.event.repository.private }}
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
