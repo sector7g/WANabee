@@ -1,0 +1,326 @@
+/* WANabee look for the mdBook site: brand colors, modern type and spacing, the landing page.
+   Loaded after mdBook's own styles (book.toml, additional-css). Light is "light", dark is "navy";
+   the other built-in themes are hidden from the theme menu. */
+
+:root {
+    --wb-navy: #0B1F3A;
+    --wb-amber: #F5A524;
+    --wb-amber-deep: #B7791F;
+    --wb-mist: #EEF1F5;
+    --wb-line: #D5DBE3;
+    --wb-radius: 12px;
+    --content-max-width: 860px;
+    --menu-bar-height: 60px;
+    --sidebar-target-width: 280px;
+    --mono-font: ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
+}
+
+/* ---------- colors ---------- */
+
+.light, html:not(.js) {
+    --bg: #FFFFFF;
+    --fg: #1C2635;
+    --sidebar-bg: #F6F8FB;
+    --sidebar-fg: #3A475A;
+    --sidebar-non-existant: #9AA5B4;
+    --sidebar-active: #0B1F3A;
+    --sidebar-spacer: #E6EAF0;
+    --icons: #6B7789;
+    --icons-hover: #0B1F3A;
+    --links: #1D5FB8;
+    --inline-code-color: #0B1F3A;
+    --theme-popup-bg: #FFFFFF;
+    --theme-popup-border: #D5DBE3;
+    --theme-hover: #EEF1F5;
+    --quote-bg: #FFF8EB;
+    --quote-border: #F5A524;
+    --table-border-color: #E3E8EF;
+    --table-header-bg: #EEF1F5;
+    --table-alternate-bg: #FAFBFC;
+    --searchbar-border-color: #D5DBE3;
+    --searchbar-bg: #FFFFFF;
+    --searchbar-fg: #1C2635;
+    --searchbar-shadow-color: rgba(11, 31, 58, 0.12);
+    --searchresults-li-bg: #EEF1F5;
+    --search-mark-bg: #FFE3A8;
+    --wb-code-bg: #F5F7FA;
+    --wb-card-bg: #FFFFFF;
+    --wb-card-border: #E3E8EF;
+    --wb-muted: #5B6778;
+    --wb-hero-bg: radial-gradient(1200px 400px at 50% -120px, #FFF3DA 0%, rgba(255, 243, 218, 0) 70%);
+}
+
+.navy {
+    --bg: #0B1424;
+    --fg: #DCE3EC;
+    --sidebar-bg: #081020;
+    --sidebar-fg: #AEB9C8;
+    --sidebar-non-existant: #5F6C80;
+    --sidebar-active: #F5B544;
+    --sidebar-spacer: #1A2638;
+    --icons: #8A97AA;
+    --icons-hover: #F5B544;
+    --links: #F5B544;
+    --inline-code-color: #FFD58A;
+    --theme-popup-bg: #111D31;
+    --theme-popup-border: #24324A;
+    --theme-hover: #1A2840;
+    --quote-bg: #1A1A10;
+    --quote-border: #F5A524;
+    --table-border-color: #1F2C42;
+    --table-header-bg: #15223A;
+    --table-alternate-bg: #0E1829;
+    --searchbar-border-color: #2A3952;
+    --searchbar-bg: #111D31;
+    --searchbar-fg: #DCE3EC;
+    --searchbar-shadow-color: rgba(0, 0, 0, 0.4);
+    --searchresults-li-bg: #15223A;
+    --search-mark-bg: #7A5410;
+    --wb-code-bg: #0F1B2E;
+    --wb-card-bg: #0F1B2E;
+    --wb-card-border: #1F2C42;
+    --wb-muted: #93A0B3;
+    --wb-hero-bg: radial-gradient(1200px 420px at 50% -140px, rgba(245, 165, 36, 0.16) 0%, rgba(245, 165, 36, 0) 70%);
+}
+
+/* Only Light and Navy (dark) are styled for WANabee */
+.theme-popup li:has(#rust), .theme-popup li:has(#coal), .theme-popup li:has(#ayu) { display: none; }
+
+/* ---------- type ---------- */
+
+html {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+.content { line-height: 1.7; font-size: 1.6rem; }
+.content main { padding-bottom: 48px; }
+.content h1, .content h2, .content h3, .content h4 {
+    color: var(--fg);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+.content h1 { font-size: 3.4rem; margin-top: 1.2em; letter-spacing: -0.025em; }
+.content h2 {
+    font-size: 2.4rem;
+    margin-top: 2.2em;
+    padding-top: 0.9em;
+    border-top: 1px solid var(--table-border-color);
+}
+.content h3 { font-size: 1.9rem; margin-top: 1.8em; }
+.content h1 a.header, .content h2 a.header, .content h3 a.header { color: inherit; }
+.content a { text-decoration: none; }
+.content a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.content p, .content li { color: var(--fg); }
+.content strong { font-weight: 650; }
+
+/* ---------- code ---------- */
+
+.content code {
+    font-family: var(--mono-font);
+    font-size: 0.86em;
+}
+.content :not(pre) > code {
+    background: var(--wb-code-bg);
+    border: 1px solid var(--table-border-color);
+    border-radius: 6px;
+    padding: 0.1em 0.4em;
+    color: var(--inline-code-color);
+}
+.content pre {
+    border-radius: var(--wb-radius);
+    border: 1px solid var(--table-border-color);
+    overflow: hidden;
+}
+.content pre > code.hljs, .content pre > code {
+    background: var(--wb-code-bg);
+    padding: 1.1em 1.3em;
+    line-height: 1.55;
+}
+.light .content pre > code .hljs-comment, .light .content pre > code .hljs-meta { color: #6B7789; }
+
+/* ---------- tables ---------- */
+
+.content table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--table-border-color);
+    border-radius: var(--wb-radius);
+    overflow: hidden;
+    margin: 1.6em 0;
+    font-size: 0.94em;
+}
+.content table td, .content table th {
+    border: none;
+    border-bottom: 1px solid var(--table-border-color);
+    padding: 0.7em 1em;
+    vertical-align: top;
+}
+.content table tr:last-child td { border-bottom: none; }
+.content table thead th { background: var(--table-header-bg); font-weight: 650; text-align: left; }
+.content table thead { background: var(--table-header-bg); }
+
+/* ---------- quotes, images ---------- */
+
+.content blockquote {
+    background: var(--quote-bg);
+    border: none;
+    border-left: 4px solid var(--quote-border);
+    border-radius: 0 var(--wb-radius) var(--wb-radius) 0;
+    margin: 1.6em 0;
+    padding: 0.4em 1.3em;
+}
+.content img { max-width: 100%; height: auto; }
+.content p[align="center"] > img[src$=".svg"]:not([src*="logo"]),
+.content p[align="center"] > img[src$=".png"] {
+    border-radius: var(--wb-radius);
+    box-shadow: 0 1px 2px rgba(11, 31, 58, 0.06), 0 8px 28px rgba(11, 31, 58, 0.08);
+}
+.navy .content p[align="center"] > img[src$=".svg"]:not([src*="logo"]),
+.navy .content p[align="center"] > img[src$=".png"] { box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45); }
+
+/* ---------- menu bar ---------- */
+
+#menu-bar {
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    backdrop-filter: saturate(180%) blur(12px);
+    border-bottom: 1px solid var(--table-border-color);
+}
+#menu-bar.bordered { border-bottom-color: var(--table-border-color); }
+.menu-title {
+    font-family: inherit;
+    font-weight: 750;
+    font-size: 2rem;
+    letter-spacing: -0.01em;
+    color: var(--fg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.menu-title::before {
+    content: "";
+    width: 26px;
+    height: 33px;
+    background: url("../images/bee.svg") center / contain no-repeat;
+}
+.navy .menu-title::before { filter: drop-shadow(0 0 1px #FFFFFF) drop-shadow(0 0 1px #FFFFFF); }
+.icon-button i { transition: color 0.15s ease; }
+
+/* ---------- sidebar ---------- */
+
+.sidebar { border-right: 1px solid var(--table-border-color); }
+.sidebar .sidebar-scrollbox { padding: 18px 14px; }
+.chapter { line-height: 1.4; }
+.chapter li.chapter-item { margin-block: 2px; }
+.chapter li a {
+    display: block;
+    padding: 7px 12px;
+    border-radius: 8px;
+    color: var(--sidebar-fg);
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+}
+.chapter li a:hover { background: var(--theme-hover); color: var(--sidebar-active); text-decoration: none; }
+.chapter li a.active {
+    color: var(--sidebar-active);
+    font-weight: 700;
+    background: var(--theme-hover);
+    box-shadow: inset 3px 0 0 var(--wb-amber);
+}
+.chapter li.affix a { font-weight: 800; letter-spacing: -0.01em; }
+
+/* ---------- previous / next ---------- */
+
+.nav-chapters { color: var(--icons); transition: color 0.15s ease, background 0.15s ease; }
+.nav-chapters:hover { color: var(--wb-amber); background: transparent; }
+.mobile-nav-chapters { border-radius: var(--wb-radius); background: var(--wb-code-bg); }
+
+/* ---------- search ---------- */
+
+#searchbar { border-radius: 10px; padding: 10px 14px; }
+#searchresults a { border-radius: 8px; }
+
+/* ---------- landing page (introduction.md) ---------- */
+
+.wb-hero {
+    text-align: center;
+    margin: 0 calc(-1 * var(--page-padding)) 12px;
+    padding: 36px 16px 28px;
+    background: var(--wb-hero-bg);
+    border-radius: 0 0 24px 24px;
+}
+.wb-hero .wb-logo { width: min(440px, 80%); }
+.navy .wb-hero .wb-logo { content: url("../images/wanabee-logo-dark.svg"); }
+.wb-hero .wb-tagline {
+    font-size: 2.6rem;
+    line-height: 1.3;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    margin: 18px auto 10px;
+    max-width: 760px;
+    color: var(--fg);
+}
+.wb-hero .wb-sub {
+    font-size: 1.75rem;
+    color: var(--wb-muted);
+    max-width: 680px;
+    margin: 0 auto 26px;
+}
+.wb-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+.content a.wb-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    font-weight: 650;
+    font-size: 1.55rem;
+    border: 1px solid var(--wb-card-border);
+    background: var(--wb-card-bg);
+    color: var(--fg);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.content a.wb-btn:hover { text-decoration: none; transform: translateY(-1px); box-shadow: 0 6px 18px rgba(11, 31, 58, 0.12); }
+.content a.wb-btn.wb-primary { background: var(--wb-amber); border-color: var(--wb-amber); color: var(--wb-navy); }
+
+.wb-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 34px 0 10px;
+}
+.wb-card {
+    background: var(--wb-card-bg);
+    border: 1px solid var(--wb-card-border);
+    border-radius: 14px;
+    padding: 18px 18px 14px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.wb-card:hover { border-color: var(--wb-amber); box-shadow: 0 6px 22px rgba(11, 31, 58, 0.08); }
+.wb-card .wb-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(245, 165, 36, 0.16);
+    color: var(--wb-amber-deep);
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+.navy .wb-card .wb-icon { color: var(--wb-amber); }
+.wb-card h3 { margin: 4px 0 6px !important; font-size: 1.75rem !important; border: none; padding: 0; }
+.wb-card p { margin: 0; font-size: 1.5rem; line-height: 1.55; color: var(--wb-muted) !important; }
+
+.wb-section-title {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--wb-muted);
+    margin: 44px 0 14px;
+}

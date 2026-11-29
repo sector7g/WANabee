@@ -24,6 +24,8 @@ edit-url-template = "https://github.com/sector7g/WANabee/edit/HEAD/{path}"
 default-theme = "light"
 preferred-dark-theme = "navy"
 no-section-label = true
+# WANabee's colors, type and landing page, on top of mdBook's own styles
+additional-css = ["theme/wanabee.css"]
 
 [output.html.search]
 limit-results = 20
