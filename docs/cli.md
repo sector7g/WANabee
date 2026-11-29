@@ -9,7 +9,7 @@ Commands that change the host (`apply`, `clear`) need `sudo`. The rest can run a
 `wanabee --version` the version.
 
 The addresses and ports in the examples are only illustrations; use your own. The examples assume
-the WANabee host's address is `192.0.2.10`, the backend is `198.51.100.20:443`, and the client
+the WANabee™ host's address is `192.0.2.10`, the backend is `198.51.100.20:443`, and the client
 network is `203.0.113.0/24`. (They are documentation ranges, reserved so they never belong to a
 real network.)
 

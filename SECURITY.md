@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-WANabee is in beta. Security fixes go into the latest release only.
+WANabee™ is in beta. Security fixes go into the latest release only.
 
 ## Reporting a vulnerability
 

@@ -164,7 +164,7 @@ options:
 | `down` | no impairment | Traffic toward the client. |
 | `up` | `{inherit: down}` | Traffic from the client. `inherit: down` copies `down`, then applies the keys given beside it. |
 | `options.placement` | `split` | Where delay and jitter go. `split`: as written, per direction. `ingress`: the whole round trip on traffic from the client. `egress`: on traffic toward it. Compensation follows the same choice. |
-| `options.reorder_on_jitter` | `false` | Let jitter reorder packets, as netem does by default. WANabee keeps packets in order unless this is `true`, because real paths rarely reorder that much. |
+| `options.reorder_on_jitter` | `false` | Let jitter reorder packets, as netem does by default. WANabee™ keeps packets in order unless this is `true`, because real paths rarely reorder that much. |
 
 Each direction (`down`, `up`) takes:
 

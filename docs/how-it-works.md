@@ -1,6 +1,6 @@
 # How it works
 
-WANabee is three programs built from one Rust library:
+WANabee™ is three programs built from one Rust library:
 
 - **`wanabee`**: the command line. Every change goes through it, or through the same library code
   in the GUI.

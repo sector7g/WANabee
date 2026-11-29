@@ -57,11 +57,12 @@
   step and without assuming any math, and [See it work](see-it-work.md) shows it in action.
 - **Choosing a network to emulate**: [Profiles](profiles.md) lists the 30 shipped profiles and
   shows how to write your own.
-- **Weighing it up**: [Comparison](comparison.md) sets WANabee beside WANem, Toxiproxy and the
+- **Weighing it up**: [Comparison](comparison.md) sets WANabee™ beside WANem, Toxiproxy and the
   commercial emulators, and the [FAQ](faq.md) answers the usual questions.
 - **Something not right**: [Troubleshooting](troubleshooting.md).
 
 The source code, releases, issue tracker and security policy are on
 [GitHub](https://github.com/sector7g/WANabee).
 
-© 2026 Gregory Butler & Sector 7G Consulting LLC. MIT License.
+© 2026 Gregory Butler & Sector 7G Consulting LLC. MIT License. WANabee™ is a trademark of
+Sector 7G Consulting LLC.

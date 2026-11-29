@@ -399,7 +399,7 @@ fn get(ctx: &Ctx, req: &Request, path: &str) -> Response {
             };
             Response::json(200, json!({"default": ctx.default_iface, "interfaces": list, "haproxy": haproxy}))
         }
-        "/api/help" => Response::json(200, json!({"usage": crate::cli::USAGE, "version": VERSION, "copyright": crate::COPYRIGHT, "author_url": crate::AUTHOR_URL, "repo_url": crate::REPO_URL, "notice": NOTICE})),
+        "/api/help" => Response::json(200, json!({"usage": crate::cli::USAGE, "version": VERSION, "copyright": crate::COPYRIGHT, "trademark": crate::TRADEMARK, "author_url": crate::AUTHOR_URL, "repo_url": crate::REPO_URL, "notice": NOTICE})),
         // `wanabee validate <file>` for every file in the profiles folder, the broken ones included
         "/api/profiles/check" => {
             let list: Vec<Value> = profile::list_profiles()
@@ -1136,6 +1136,7 @@ mod tests {
         let h = body(&handle(&c, &req("GET", "/api/help", &t, "")));
         assert!(h["usage"].as_str().unwrap().starts_with("usage: wanabee"));
         assert_eq!((h["author_url"].as_str(), h["repo_url"].as_str()), (Some(crate::AUTHOR_URL), Some(crate::REPO_URL)));
+        assert_eq!(h["trademark"].as_str(), Some(crate::TRADEMARK));
         let checks = body(&handle(&c, &req("GET", "/api/profiles/check", &t, "")));
         assert_eq!(checks.as_array().unwrap().len(), 30);
         assert!(checks.as_array().unwrap().iter().all(|x| x["ok"] == true));

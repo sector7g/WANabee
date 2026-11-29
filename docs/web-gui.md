@@ -22,7 +22,7 @@ sudo systemctl start wanabee-web
 ```
 
 Then open `https://<host>:8080/`. Opening it with `http://` instead takes you to the `https://` address. The first time, the browser warns about the self-signed
-certificate WANabee created in `/etc/wanabee/tls`; see [Certificates](#certificates) to use your
+certificate WANabee™ created in `/etc/wanabee/tls`; see [Certificates](#certificates) to use your
 own.
 
 To run it at every boot instead, `sudo systemctl enable --now wanabee-web`. (`wanabee validate`

@@ -1,6 +1,8 @@
-WANabee
+WANabee™
 © 2026 Gregory Butler & Sector 7G Consulting LLC
 Licensed under the MIT License (see LICENSE).
+WANabee™ is a trademark of Sector 7G Consulting LLC. The MIT License covers the software,
+not the name or the logo.
 
 Third-party components compiled into the WANabee programs, all under permissive
 licenses; their full texts are in each crate's source (see Cargo.lock for versions):

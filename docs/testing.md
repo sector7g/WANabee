@@ -1,6 +1,6 @@
 # Testing
 
-WANabee has 101 automated tests. They run with one command, as an ordinary user, on any Linux
+WANabee™ has 101 automated tests. They run with one command, as an ordinary user, on any Linux
 machine with Rust installed, and they never change the machine's network settings:
 
 ```sh

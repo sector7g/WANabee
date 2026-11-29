@@ -1,6 +1,6 @@
 # Compensation
 
-A profile describes what the client should experience end to end. The lab path between WANabee
+A profile describes what the client should experience end to end. The lab path between WANabee™
 and the backend already adds a little of its own, usually a millisecond or two of latency, some
 jitter and the occasional lost packet. Without compensation, the client gets the profile's values
 plus the path's. With compensation, WANabee measures the real path (the **baseline**) and works

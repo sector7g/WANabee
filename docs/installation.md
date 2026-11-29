@@ -1,6 +1,6 @@
 # Installation
 
-WANabee runs on a Linux host that sits in the path you want to test: usually a small VM between
+WANabee™ runs on a Linux host that sits in the path you want to test: usually a small VM between
 your clients and the service, or the service's own host (local mode). Everything here needs
 `sudo`.
 

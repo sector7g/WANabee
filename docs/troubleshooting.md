@@ -26,7 +26,7 @@ sudo wanabee clear
 ```
 
 removes every emulation. If that's not possible (for example, you emulated a poor link on the port
-you're connected through and can no longer work), **reboot the host**. No emulation survives a reboot. As a last resort, `sudo ./uninstall.sh` removes WANabee but keeps your
+you're connected through and can no longer work), **reboot the host**. No emulation survives a reboot. As a last resort, `sudo ./uninstall.sh` removes WANabee™ but keeps your
 profiles and settings; add `--purge` to delete those too.
 
 Take care with local mode on port 22: `-l --listener ADDRESS:22` impairs SSH on that interface,

@@ -2,7 +2,7 @@
 
 ## Contents
 
-- [How does WANabee compare with other emulators?](#how-does-wanabee-compare-with-other-emulators)
+- [How does WANabee™ compare with other emulators?](#how-does-wanabee-compare-with-other-emulators)
 - [Why does WANabee use HAProxy? Isn't it a load balancer?](#why-does-wanabee-use-haproxy-isnt-it-a-load-balancer)
 - [What overhead or skew does WANabee itself add?](#what-overhead-or-skew-does-wanabee-itself-add)
 - [Can WANabee be used alongside an existing HAProxy?](#can-wanabee-be-used-alongside-an-existing-haproxy)

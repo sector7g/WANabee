@@ -1,4 +1,4 @@
-# Contributing to WANabee
+# Contributing to WANabee™
 
 Thank you for helping. WANabee is in public beta, so bug reports from real use are the most
 valuable contribution of all.

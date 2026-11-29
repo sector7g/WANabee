@@ -22,7 +22,7 @@
   <img src="docs/images/gui-emulations.png" alt="The WANabee web GUI with two running emulations, one opened to show its path, delay, jitter and counters" width="900">
 </p>
 
-> **Beta.** WANabee is in public beta (0.x). The command line, the web GUI and the profile format
+> **Beta.** WANabee™ is in public beta (0.x). The command line, the web GUI and the profile format
 > may still change between releases. Run it on a test or lab host, not on a production system.
 
 ## Contents
@@ -185,5 +185,7 @@ Rust 1.89 or later; the programs run on Linux only. Bug reports and ideas are we
 [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem privately, see
 [SECURITY.md](SECURITY.md).
 
-© 2026 Gregory Butler & Sector 7G Consulting LLC. MIT License; see [LICENSE](LICENSE). Third-party
-components and their licenses are listed in [NOTICE](NOTICE).
+© 2026 Gregory Butler & Sector 7G Consulting LLC. MIT License; see [LICENSE](LICENSE).
+WANabee™ is a trademark of Sector 7G Consulting LLC.
+
+Third-party components and their licenses are listed in [NOTICE](NOTICE).

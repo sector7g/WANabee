@@ -28,13 +28,15 @@ pub mod yaml;
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const COPYRIGHT: &str = "© 2026 Gregory Butler & Sector 7G Consulting LLC. MIT License.";
+/// The trademark notice, shown with the copyright.
+pub const TRADEMARK: &str = "WANabee™ is a trademark of Sector 7G Consulting LLC.";
 /// The author's LinkedIn profile and the project's home, shown with the copyright.
 pub const AUTHOR_URL: &str = "https://www.linkedin.com/in/gregoryjbutler/";
 pub const REPO_URL: &str = "https://github.com/sector7g/WANabee";
 
-/// The copyright and the two links, as `--version` prints them.
+/// The copyright, the trademark notice and the two links, as `--version` prints them.
 pub fn about_text() -> String {
-    format!("{COPYRIGHT}\nLinkedIn: {AUTHOR_URL}\nGitHub:   {REPO_URL}")
+    format!("{COPYRIGHT}\n{TRADEMARK}\nLinkedIn: {AUTHOR_URL}\nGitHub:   {REPO_URL}")
 }
 
 /// Python-style `round(x, 3)`: the correctly rounded decimal, ties to even.

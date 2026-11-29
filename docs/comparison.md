@@ -1,6 +1,6 @@
 # Comparison
 
-How WANabee compares with the emulators people usually look at first. Facts about other products
+How WANabee™ compares with the emulators people usually look at first. Facts about other products
 come from their own public pages and resellers' listings (see [Sources](#sources)), not from
 hands-on testing, and were checked in November 2026.
 

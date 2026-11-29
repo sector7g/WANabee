@@ -1,6 +1,6 @@
 # See it work
 
-The best way to see continuous compensation is to give WANabee a real network that changes on
+The best way to see continuous compensation is to give WANabee™ a real network that changes on
 command. A second WANabee can be that network. WANabee **A** is the one being tested; its backend
 is WANabee **B**, which plays the real network with compensation off, adding a fixed delay you
 change partway through. A should notice each change and adjust, so the client's round trip comes

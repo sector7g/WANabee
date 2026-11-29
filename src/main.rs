@@ -188,7 +188,7 @@ const BEE: [&str; 13] = [
 
 const WORDMARK: [&str; 5] = [
     r" __        __ _    _   _       _",
-    r" \ \      / // \  | \ | | __ _| |__   ___  ___",
+    r" \ \      / // \  | \ | | __ _| |__   ___  ___  ™",
     r"  \ \ /\ / // _ \ |  \| |/ _` | '_ \ / _ \/ _ \",
     r"   \ V  V // ___ \| |\  | (_| | |_) |  __/  __/",
     r"    \_/\_//_/   \_\_| \_|\__,_|_.__/ \___|\___|",
@@ -210,6 +210,7 @@ fn banner(s: &Style) {
     }
     println!("{:31}{}network emulation{}", "", s.dim, s.reset);
     println!("{}{}{}", s.dim, wanabee::COPYRIGHT, s.reset);
+    println!("{}{}{}", s.dim, wanabee::TRADEMARK, s.reset);
     println!("{}LinkedIn: {}{}", s.dim, wanabee::AUTHOR_URL, s.reset);
     println!("{}GitHub:   {}{}\n", s.dim, wanabee::REPO_URL, s.reset);
 }
