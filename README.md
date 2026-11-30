@@ -10,6 +10,9 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/rust-1.89%2B-orange" alt="Rust 1.89 or later">
   <img src="https://img.shields.io/badge/platform-Linux-lightgrey" alt="Platform: Linux">
+
+  <img src="https://img.shields.io/badge/Built_with-Claude-D97757?logo=claude&logoColor=white" alt="Built with Claude">
+  
 </p>
 
 <p align="center">
